@@ -15,7 +15,7 @@ flippy's namespace.
 --------------------------------|---------------------------------------------
 `class `[`fp::Triangulation`](#classfp_1_1Triangulation) | Implementation of [Triangulation](#classfp_1_1Triangulation) of closed two dimensional surfaces in 3D See throughout the documentation the sources are referred to by numbers which can be looked up int the bibliography.
 `class `[`fp::vec3`](#classfp_1_1vec3) | Own implementation of a 3D vector. To keep the external dependencies low, flippy implements it's own 3D vector class with basic functionality like dot product and cross product
-`struct `[`fp::Node`](#structfp_1_1Node) | 
+`struct `[`fp::Node`](#structfp_1_1Node) | This is a DUMB DATA STRUCTURE, meaning that it is not responsible for the coherence of the data that it contains. I.e. it will never check if the curvature is the norm of the curvature vector or if the nn_ids and nn_distances are in the correct order. However it does check the data for consistency. It will match the length of nn_ids and nn_distances. And pop and add both of them together.
 `struct `[`fp::Nodes`](#structfp_1_1Nodes) | 
 `struct `[`fp::BondFlipData`](#structfp_1_1BondFlipData) | A helper struct; keeps track of bond flips. A bond flip can be unsuccessful, e.g. if the requested two nodes that are donating an edge already have too few edges. If the flipp does happen then `common_nn_0` and `common_nn_1` record the ids of nodes that receive new common bond.
 `struct `[`fp::Neighbors`](#structfp_1_1Neighbors) | A helper struct; makes addition and subtraction on a ring easier.
@@ -126,9 +126,9 @@ Example:
 fp::vec3<double> v1{1,0,0};
 fp::vec3<double> v2{0,0,1};
 
-ASSERT(v1.dot(v2)==0);
-ASSERT(v1.cross(v2)==0);
-ASSERT(v1-v2==fp::vec3<double>{1,0,-1});
+ assert(v1.dot(v2)==0);
+ assert(v1.cross(v2).norm()==1);
+ assert(((v1-v2)==fp::vec3<double>{1.,0.,-1.}));
 ```
 
 ## Summary
@@ -146,6 +146,7 @@ ASSERT(v1-v2==fp::vec3<double>{1,0,-1});
 `public inline `[`vec3`](#classfp_1_1vec3)`< Type > `[`cross`](#classfp_1_1vec3_1a16e5e225deca47f98b9941ea5ad3c471)`(`[`vec3`](#classfp_1_1vec3)`< Type > const & other) const` | 
 `public inline Type `[`norm`](#classfp_1_1vec3_1a3f47055c59ace4c0cb39f2a247476fc3)`() const` | 
 `public inline Type `[`norm_square`](#classfp_1_1vec3_1ae59375c0aa9f6cf93c15e348496fd83d)`() const` | 
+`public inline void `[`normalize`](#classfp_1_1vec3_1a65599285a39c62b07032b93f87946e7f)`()` | 
 `public bool `[`operator==`](#classfp_1_1vec3_1a2201821c3ef096f31e2c48918169641a)`(`[`vec3`](#classfp_1_1vec3)`< Type > const & other) const = default` | 
 `public template<>`  <br/>`inline requires std::is_integral_v< Index > Type & `[`operator[]`](#classfp_1_1vec3_1af86ffe88263450944c4bfc369774acf9)`(Index idx)` | 
 `public template<>`  <br/>`inline requires std::is_integral_v< Index > const Type & `[`operator[]`](#classfp_1_1vec3_1ab219b3ed347c80f34cfc8373243b19fc)`(Index idx) const` | 
@@ -174,6 +175,8 @@ ASSERT(v1-v2==fp::vec3<double>{1,0,-1});
 
 #### `public inline Type `[`norm_square`](#classfp_1_1vec3_1ae59375c0aa9f6cf93c15e348496fd83d)`() const` <a id="classfp_1_1vec3_1ae59375c0aa9f6cf93c15e348496fd83d"></a>
 
+#### `public inline void `[`normalize`](#classfp_1_1vec3_1a65599285a39c62b07032b93f87946e7f)`()` <a id="classfp_1_1vec3_1a65599285a39c62b07032b93f87946e7f"></a>
+
 #### `public bool `[`operator==`](#classfp_1_1vec3_1a2201821c3ef096f31e2c48918169641a)`(`[`vec3`](#classfp_1_1vec3)`< Type > const & other) const = default` <a id="classfp_1_1vec3_1a2201821c3ef096f31e2c48918169641a"></a>
 
 #### `public template<>`  <br/>`inline requires std::is_integral_v< Index > Type & `[`operator[]`](#classfp_1_1vec3_1af86ffe88263450944c4bfc369774acf9)`(Index idx)` <a id="classfp_1_1vec3_1af86ffe88263450944c4bfc369774acf9"></a>
@@ -182,19 +185,21 @@ ASSERT(v1-v2==fp::vec3<double>{1,0,-1});
 
 # struct `fp::Node` <a id="structfp_1_1Node"></a>
 
+This is a DUMB DATA STRUCTURE, meaning that it is not responsible for the coherence of the data that it contains. I.e. it will never check if the curvature is the norm of the curvature vector or if the nn_ids and nn_distances are in the correct order. However it does check the data for consistency. It will match the length of nn_ids and nn_distances. And pop and add both of them together.
+
 ## Summary
 
  Members                        | Descriptions                                
 --------------------------------|---------------------------------------------
-`public Index `[`id`](#structfp_1_1Node_1a4743d523ce7d4e1ea613d685af1da9be) | This is a DUMB DATA STRUCTURE, meaning that it is not responsible for the coherence of the data that it contains. I.e. it will never check if the curvature is the norm of the curvature vector or if the nn_ids and nn_distances are in the correct order. However it does check the data for consistency. It will match the length of nn_ids and nn_distances. And pop and add both of them together. //Todo this is not yet implemented
+`public Index `[`id`](#structfp_1_1Node_1a4743d523ce7d4e1ea613d685af1da9be) | 
 `public Real `[`area`](#structfp_1_1Node_1a740dc7b51916c9ac29674b7c6dae5dbc) | 
 `public Real `[`volume`](#structfp_1_1Node_1ae0618b10496535a019b5a99cdc721dca) | 
 `public Real `[`scaled_curvature_energy`](#structfp_1_1Node_1a702e9d8c715191ea093feeb42f167adc) | 
 `public `[`vec3`](#classfp_1_1vec3)`< Real > `[`pos`](#structfp_1_1Node_1a10be91bc755ce112845d1f0a0b96c976) | 
 `public `[`vec3`](#classfp_1_1vec3)`< Real > `[`curvature_vec`](#structfp_1_1Node_1a2b801251ab545ad8d931d09583920537) | 
 `public std::vector< Index > `[`nn_ids`](#structfp_1_1Node_1ae2e0c5a97ae4f47cff41a692ac6ce79a) | 
-`public std::vector< Index > `[`verlet_list`](#structfp_1_1Node_1aff4450fcb2eb2524fcb0c9025b69bc6a) | 
-`public std::vector< `[`vec3`](#classfp_1_1vec3)`< Real > > `[`nn_distances`](#structfp_1_1Node_1a7d7b5f362addd1bb5249f573b16d0a90) | 
+`public std::vector< Index > `[`verlet_list`](#structfp_1_1Node_1aff4450fcb2eb2524fcb0c9025b69bc6a) | nn_ids contains the ids of nodes that are connected to this node
+`public std::vector< `[`vec3`](#classfp_1_1vec3)`< Real > > `[`nn_distances`](#structfp_1_1Node_1a7d7b5f362addd1bb5249f573b16d0a90) | Verlet list contains the ids of nodes that are close to this node.
 `public inline void `[`pop_nn`](#structfp_1_1Node_1acf3d0a7d0c7425beb820fb453c240ed3)`(Index to_pop_nn_id)` | 
 `public inline auto `[`find_nns_loc_pointer`](#structfp_1_1Node_1a469f3b90006faf7ee4304eee9629ceac)`(Index to_pop_nn_id)` | 
 `public inline void `[`emplace_nn_id`](#structfp_1_1Node_1aefc063b2ef6645bfea2e258260a5236a)`(Index to_emplace_nn_id,`[`vec3`](#classfp_1_1vec3)`< Real > const & to_emplace_nn_pos,Index loc_idx)` | 
@@ -204,8 +209,6 @@ ASSERT(v1-v2==fp::vec3<double>{1,0,-1});
 ## Members
 
 #### `public Index `[`id`](#structfp_1_1Node_1a4743d523ce7d4e1ea613d685af1da9be) <a id="structfp_1_1Node_1a4743d523ce7d4e1ea613d685af1da9be"></a>
-
-This is a DUMB DATA STRUCTURE, meaning that it is not responsible for the coherence of the data that it contains. I.e. it will never check if the curvature is the norm of the curvature vector or if the nn_ids and nn_distances are in the correct order. However it does check the data for consistency. It will match the length of nn_ids and nn_distances. And pop and add both of them together. //Todo this is not yet implemented
 
 #### `public Real `[`area`](#structfp_1_1Node_1a740dc7b51916c9ac29674b7c6dae5dbc) <a id="structfp_1_1Node_1a740dc7b51916c9ac29674b7c6dae5dbc"></a>
 
@@ -221,7 +224,11 @@ This is a DUMB DATA STRUCTURE, meaning that it is not responsible for the cohere
 
 #### `public std::vector< Index > `[`verlet_list`](#structfp_1_1Node_1aff4450fcb2eb2524fcb0c9025b69bc6a) <a id="structfp_1_1Node_1aff4450fcb2eb2524fcb0c9025b69bc6a"></a>
 
+nn_ids contains the ids of nodes that are connected to this node
+
 #### `public std::vector< `[`vec3`](#classfp_1_1vec3)`< Real > > `[`nn_distances`](#structfp_1_1Node_1a7d7b5f362addd1bb5249f573b16d0a90) <a id="structfp_1_1Node_1a7d7b5f362addd1bb5249f573b16d0a90"></a>
+
+Verlet list contains the ids of nodes that are close to this node.
 
 #### `public inline void `[`pop_nn`](#structfp_1_1Node_1acf3d0a7d0c7425beb820fb453c240ed3)`(Index to_pop_nn_id)` <a id="structfp_1_1Node_1acf3d0a7d0c7425beb820fb453c240ed3"></a>
 
