@@ -340,7 +340,7 @@ This is a DUMB DATA STRUCTURE, meaning that it is not responsible for the cohere
 A helper struct; keeps track of bond flips. A bond flip can be unsuccessful, e.g. if the requested two nodes that are donating an edge already have too few edges. If the flipp does happen then `common_nn_0` and `common_nn_1` record the ids of nodes that receive new common bond.
 
 ```cpp
-    common_nn_0
+   common_nn_0
     /         \
   /            \
 node -------- nn_id
