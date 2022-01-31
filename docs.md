@@ -2,17 +2,19 @@
 
  Members                        | Descriptions                                
 --------------------------------|---------------------------------------------
-`namespace `[`fp`](#namespacefp) | 
-`namespace `[`fp::implementation`](#namespacefp_1_1implementation) | 
+`namespace `[`fp`](#namespacefp) | flippy's namespace.
+`namespace `[`fp::implementation`](#namespacefp_1_1implementation) | The API stability of the functions in the implementation namespace is not guaranteed! Functions that are part of the implementation namespace are not part of the public facing API and are not intended fot the end-user. Since flippy is a headers only library this could not be hidden in source files.
 
 # namespace `fp` <a id="namespacefp"></a>
+
+flippy's namespace.
 
 ## Summary
 
  Members                        | Descriptions                                
 --------------------------------|---------------------------------------------
 `class `[`fp::Triangulation`](#classfp_1_1Triangulation) | Implementation of [Triangulation](#classfp_1_1Triangulation) of closed two dimensional surfaces in 3D See throughout the documentation the sources are referred to by numbers which can be looked up int the bibliography.
-`class `[`fp::vec3`](#classfp_1_1vec3) | 
+`class `[`fp::vec3`](#classfp_1_1vec3) | Own implementation of a 3D vector. To keep the external dependencies low, flippy implements it's own 3D vector class with basic functionality like dot product and cross product
 `struct `[`fp::Node`](#structfp_1_1Node) | 
 `struct `[`fp::Nodes`](#structfp_1_1Nodes) | 
 `struct `[`fp::BondFlipData`](#structfp_1_1BondFlipData) | A helper struct; keeps track of bond flips. A bond flip can be unsuccessful, e.g. if the requested two nodes that are donating an edge already have too few edges. If the flipp does happen then `common_nn_0` and `common_nn_1` record the ids of nodes that receive new common bond.
@@ -115,6 +117,19 @@ BIBLIOGRAPHY:
 #### `public inline void `[`make_global_geometry`](#classfp_1_1Triangulation_1ac817516dae1b60b0e24a43c42042f86d)`()` <a id="classfp_1_1Triangulation_1ac817516dae1b60b0e24a43c42042f86d"></a>
 
 # class `fp::vec3` <a id="classfp_1_1vec3"></a>
+
+Own implementation of a 3D vector. To keep the external dependencies low, flippy implements it's own 3D vector class with basic functionality like dot product and cross product
+
+Example: 
+```cpp
+ {c++}
+fp::vec3<double> v1{1,0,0};
+fp::vec3<double> v2{0,0,1};
+
+ASSERT(v1.dot(v2)==0);
+ASSERT(v1.cross(v2)==0);
+ASSERT(v1-v2==fp::vec3<double>{1,0,-1});
+```
 
 ## Summary
 
@@ -416,27 +431,29 @@ A helper struct (template) that is used by the triangulation to pass data around
 
 # namespace `fp::implementation` <a id="namespacefp_1_1implementation"></a>
 
+The API stability of the functions in the implementation namespace is not guaranteed! Functions that are part of the implementation namespace are not part of the public facing API and are not intended fot the end-user. Since flippy is a headers only library this could not be hidden in source files.
+
 ## Summary
 
  Members                        | Descriptions                                
 --------------------------------|---------------------------------------------
-`enum `[`TriangleRegion`](#Triangulator_8hpp_1a05863b0b8f9c53511249d3ae5b286f4c)            | 
-`public template<>`  <br/>`requires std::is_integral_v< Index > std::string `[`hash_node`](#Triangulator_8hpp_1aced7b410ceb7f8538fccac2d8fd2d9e3)`(Index i)`            | 
-`public template<>`  <br/>`requires std::is_integral_v< Index > std::string `[`hash_node`](#Triangulator_8hpp_1af2c32c7cd5339fd175662556cc1c88e8)`(Index i,Index j,Index n)`            | 
-`public template<>`  <br/>`requires std::is_integral_v< Index > std::string `[`hash_node`](#Triangulator_8hpp_1aa2d9aabcebebcbe09c423f124e324e74)`(Index c0,Index c1,Index c2,Index i,Index j)`            | 
-`public template<>`  <br/>[`vec3`](#classfp_1_1vec3)`< Real > `[`r_S1`](#Triangulator_8hpp_1acda838ddebeb4a2c5cdeb4b5d8b7fff3)`(Real R,Real t,Real f)`            | 
-`public template<>`  <br/>`std::unordered_map< std::string, `[`SimpleNodeData`](#structfp_1_1implementation_1_1SimpleNodeData)`< Real, Index > > `[`make_corner_nodes`](#Triangulator_8hpp_1a0f399177ff3d0b9506f434cfe5676117)`()`            | 
-`public template<>`  <br/>`TriangleRegion `[`get_region`](#Triangulator_8hpp_1a42049d484c546d2f2cfbae93b0c53ca9)`(Index i,Index j,Index sizeMinOne)`            | 
-`public template<>`  <br/>`std::string `[`hash_any`](#Triangulator_8hpp_1adc32fb695418538bafe0700f8d5ec61f)`(Index c0,Index c1,Index c2,Index i,Index j,Index maxIdx)`            | 
-`public template<>`  <br/>`std::vector< std::string > `[`neighbour_hash_vec`](#Triangulator_8hpp_1ada625aea86e1246c0c06be8210333258)`(Index c0,Index c1,Index c2,Index i,Index j,Index maxIdx)`            | 
-`public template<>`  <br/>[`vec3`](#classfp_1_1vec3)`< Real > `[`get_pos`](#Triangulator_8hpp_1addf2856ada35da5843bbf79d8d0490d9)`(`[`vec3`](#classfp_1_1vec3)`< Real >const & p0,`[`vec3`](#classfp_1_1vec3)`< Real >const & p1,`[`vec3`](#classfp_1_1vec3)`< Real >const & p2,Index i,Index j,Index maxIdx)`            | 
-`public template<>`  <br/>`std::tuple< Index, Index, Index > `[`get_sorted_face_nodes`](#Triangulator_8hpp_1a403cf9d34b4be441c2af98e1eabcaaaa)`(std::array< int, 3 > face)`            | 
-`public template<>`  <br/>`void `[`make_face_nodes`](#Triangulator_8hpp_1a73d7bf575429a2f9499811a43588c3d3)`(std::unordered_map< std::string, `[`SimpleNodeData`](#structfp_1_1implementation_1_1SimpleNodeData)`< Real, Index >> & node_cache,Index nIter)`            | 
+`enum `[`TriangleRegion`](#namespacefp_1_1implementation_1a05863b0b8f9c53511249d3ae5b286f4c)            | 
+`public template<>`  <br/>`requires std::is_integral_v< Index > std::string `[`hash_node`](#namespacefp_1_1implementation_1aced7b410ceb7f8538fccac2d8fd2d9e3)`(Index i)`            | 
+`public template<>`  <br/>`requires std::is_integral_v< Index > std::string `[`hash_node`](#namespacefp_1_1implementation_1af2c32c7cd5339fd175662556cc1c88e8)`(Index i,Index j,Index n)`            | 
+`public template<>`  <br/>`requires std::is_integral_v< Index > std::string `[`hash_node`](#namespacefp_1_1implementation_1aa2d9aabcebebcbe09c423f124e324e74)`(Index c0,Index c1,Index c2,Index i,Index j)`            | 
+`public template<>`  <br/>[`vec3`](#classfp_1_1vec3)`< Real > `[`r_S1`](#namespacefp_1_1implementation_1acda838ddebeb4a2c5cdeb4b5d8b7fff3)`(Real R,Real t,Real f)`            | 
+`public template<>`  <br/>`std::unordered_map< std::string, `[`SimpleNodeData`](#structfp_1_1implementation_1_1SimpleNodeData)`< Real, Index > > `[`make_corner_nodes`](#namespacefp_1_1implementation_1a0f399177ff3d0b9506f434cfe5676117)`()`            | 
+`public template<>`  <br/>`TriangleRegion `[`get_region`](#namespacefp_1_1implementation_1a42049d484c546d2f2cfbae93b0c53ca9)`(Index i,Index j,Index sizeMinOne)`            | 
+`public template<>`  <br/>`std::string `[`hash_any`](#namespacefp_1_1implementation_1adc32fb695418538bafe0700f8d5ec61f)`(Index c0,Index c1,Index c2,Index i,Index j,Index maxIdx)`            | 
+`public template<>`  <br/>`std::vector< std::string > `[`neighbour_hash_vec`](#namespacefp_1_1implementation_1ada625aea86e1246c0c06be8210333258)`(Index c0,Index c1,Index c2,Index i,Index j,Index maxIdx)`            | 
+`public template<>`  <br/>[`vec3`](#classfp_1_1vec3)`< Real > `[`get_pos`](#namespacefp_1_1implementation_1addf2856ada35da5843bbf79d8d0490d9)`(`[`vec3`](#classfp_1_1vec3)`< Real >const & p0,`[`vec3`](#classfp_1_1vec3)`< Real >const & p1,`[`vec3`](#classfp_1_1vec3)`< Real >const & p2,Index i,Index j,Index maxIdx)`            | 
+`public template<>`  <br/>`std::tuple< Index, Index, Index > `[`get_sorted_face_nodes`](#namespacefp_1_1implementation_1a403cf9d34b4be441c2af98e1eabcaaaa)`(std::array< int, 3 > face)`            | 
+`public template<>`  <br/>`void `[`make_face_nodes`](#namespacefp_1_1implementation_1a73d7bf575429a2f9499811a43588c3d3)`(std::unordered_map< std::string, `[`SimpleNodeData`](#structfp_1_1implementation_1_1SimpleNodeData)`< Real, Index >> & node_cache,Index nIter)`            | 
 `struct `[`fp::implementation::SimpleNodeData`](#structfp_1_1implementation_1_1SimpleNodeData) | 
 
 ## Members
 
-#### `enum `[`TriangleRegion`](#Triangulator_8hpp_1a05863b0b8f9c53511249d3ae5b286f4c) <a id="Triangulator_8hpp_1a05863b0b8f9c53511249d3ae5b286f4c"></a>
+#### `enum `[`TriangleRegion`](#namespacefp_1_1implementation_1a05863b0b8f9c53511249d3ae5b286f4c) <a id="namespacefp_1_1implementation_1a05863b0b8f9c53511249d3ae5b286f4c"></a>
 
  Values                         | Descriptions                                
 --------------------------------|---------------------------------------------
@@ -448,27 +465,27 @@ BOTTOM_EDGE            |
 DIAGONAL_EDGE            | 
 BULK            | 
 
-#### `public template<>`  <br/>`requires std::is_integral_v< Index > std::string `[`hash_node`](#Triangulator_8hpp_1aced7b410ceb7f8538fccac2d8fd2d9e3)`(Index i)` <a id="Triangulator_8hpp_1aced7b410ceb7f8538fccac2d8fd2d9e3"></a>
+#### `public template<>`  <br/>`requires std::is_integral_v< Index > std::string `[`hash_node`](#namespacefp_1_1implementation_1aced7b410ceb7f8538fccac2d8fd2d9e3)`(Index i)` <a id="namespacefp_1_1implementation_1aced7b410ceb7f8538fccac2d8fd2d9e3"></a>
 
-#### `public template<>`  <br/>`requires std::is_integral_v< Index > std::string `[`hash_node`](#Triangulator_8hpp_1af2c32c7cd5339fd175662556cc1c88e8)`(Index i,Index j,Index n)` <a id="Triangulator_8hpp_1af2c32c7cd5339fd175662556cc1c88e8"></a>
+#### `public template<>`  <br/>`requires std::is_integral_v< Index > std::string `[`hash_node`](#namespacefp_1_1implementation_1af2c32c7cd5339fd175662556cc1c88e8)`(Index i,Index j,Index n)` <a id="namespacefp_1_1implementation_1af2c32c7cd5339fd175662556cc1c88e8"></a>
 
-#### `public template<>`  <br/>`requires std::is_integral_v< Index > std::string `[`hash_node`](#Triangulator_8hpp_1aa2d9aabcebebcbe09c423f124e324e74)`(Index c0,Index c1,Index c2,Index i,Index j)` <a id="Triangulator_8hpp_1aa2d9aabcebebcbe09c423f124e324e74"></a>
+#### `public template<>`  <br/>`requires std::is_integral_v< Index > std::string `[`hash_node`](#namespacefp_1_1implementation_1aa2d9aabcebebcbe09c423f124e324e74)`(Index c0,Index c1,Index c2,Index i,Index j)` <a id="namespacefp_1_1implementation_1aa2d9aabcebebcbe09c423f124e324e74"></a>
 
-#### `public template<>`  <br/>[`vec3`](#classfp_1_1vec3)`< Real > `[`r_S1`](#Triangulator_8hpp_1acda838ddebeb4a2c5cdeb4b5d8b7fff3)`(Real R,Real t,Real f)` <a id="Triangulator_8hpp_1acda838ddebeb4a2c5cdeb4b5d8b7fff3"></a>
+#### `public template<>`  <br/>[`vec3`](#classfp_1_1vec3)`< Real > `[`r_S1`](#namespacefp_1_1implementation_1acda838ddebeb4a2c5cdeb4b5d8b7fff3)`(Real R,Real t,Real f)` <a id="namespacefp_1_1implementation_1acda838ddebeb4a2c5cdeb4b5d8b7fff3"></a>
 
-#### `public template<>`  <br/>`std::unordered_map< std::string, `[`SimpleNodeData`](#structfp_1_1implementation_1_1SimpleNodeData)`< Real, Index > > `[`make_corner_nodes`](#Triangulator_8hpp_1a0f399177ff3d0b9506f434cfe5676117)`()` <a id="Triangulator_8hpp_1a0f399177ff3d0b9506f434cfe5676117"></a>
+#### `public template<>`  <br/>`std::unordered_map< std::string, `[`SimpleNodeData`](#structfp_1_1implementation_1_1SimpleNodeData)`< Real, Index > > `[`make_corner_nodes`](#namespacefp_1_1implementation_1a0f399177ff3d0b9506f434cfe5676117)`()` <a id="namespacefp_1_1implementation_1a0f399177ff3d0b9506f434cfe5676117"></a>
 
-#### `public template<>`  <br/>`TriangleRegion `[`get_region`](#Triangulator_8hpp_1a42049d484c546d2f2cfbae93b0c53ca9)`(Index i,Index j,Index sizeMinOne)` <a id="Triangulator_8hpp_1a42049d484c546d2f2cfbae93b0c53ca9"></a>
+#### `public template<>`  <br/>`TriangleRegion `[`get_region`](#namespacefp_1_1implementation_1a42049d484c546d2f2cfbae93b0c53ca9)`(Index i,Index j,Index sizeMinOne)` <a id="namespacefp_1_1implementation_1a42049d484c546d2f2cfbae93b0c53ca9"></a>
 
-#### `public template<>`  <br/>`std::string `[`hash_any`](#Triangulator_8hpp_1adc32fb695418538bafe0700f8d5ec61f)`(Index c0,Index c1,Index c2,Index i,Index j,Index maxIdx)` <a id="Triangulator_8hpp_1adc32fb695418538bafe0700f8d5ec61f"></a>
+#### `public template<>`  <br/>`std::string `[`hash_any`](#namespacefp_1_1implementation_1adc32fb695418538bafe0700f8d5ec61f)`(Index c0,Index c1,Index c2,Index i,Index j,Index maxIdx)` <a id="namespacefp_1_1implementation_1adc32fb695418538bafe0700f8d5ec61f"></a>
 
-#### `public template<>`  <br/>`std::vector< std::string > `[`neighbour_hash_vec`](#Triangulator_8hpp_1ada625aea86e1246c0c06be8210333258)`(Index c0,Index c1,Index c2,Index i,Index j,Index maxIdx)` <a id="Triangulator_8hpp_1ada625aea86e1246c0c06be8210333258"></a>
+#### `public template<>`  <br/>`std::vector< std::string > `[`neighbour_hash_vec`](#namespacefp_1_1implementation_1ada625aea86e1246c0c06be8210333258)`(Index c0,Index c1,Index c2,Index i,Index j,Index maxIdx)` <a id="namespacefp_1_1implementation_1ada625aea86e1246c0c06be8210333258"></a>
 
-#### `public template<>`  <br/>[`vec3`](#classfp_1_1vec3)`< Real > `[`get_pos`](#Triangulator_8hpp_1addf2856ada35da5843bbf79d8d0490d9)`(`[`vec3`](#classfp_1_1vec3)`< Real >const & p0,`[`vec3`](#classfp_1_1vec3)`< Real >const & p1,`[`vec3`](#classfp_1_1vec3)`< Real >const & p2,Index i,Index j,Index maxIdx)` <a id="Triangulator_8hpp_1addf2856ada35da5843bbf79d8d0490d9"></a>
+#### `public template<>`  <br/>[`vec3`](#classfp_1_1vec3)`< Real > `[`get_pos`](#namespacefp_1_1implementation_1addf2856ada35da5843bbf79d8d0490d9)`(`[`vec3`](#classfp_1_1vec3)`< Real >const & p0,`[`vec3`](#classfp_1_1vec3)`< Real >const & p1,`[`vec3`](#classfp_1_1vec3)`< Real >const & p2,Index i,Index j,Index maxIdx)` <a id="namespacefp_1_1implementation_1addf2856ada35da5843bbf79d8d0490d9"></a>
 
-#### `public template<>`  <br/>`std::tuple< Index, Index, Index > `[`get_sorted_face_nodes`](#Triangulator_8hpp_1a403cf9d34b4be441c2af98e1eabcaaaa)`(std::array< int, 3 > face)` <a id="Triangulator_8hpp_1a403cf9d34b4be441c2af98e1eabcaaaa"></a>
+#### `public template<>`  <br/>`std::tuple< Index, Index, Index > `[`get_sorted_face_nodes`](#namespacefp_1_1implementation_1a403cf9d34b4be441c2af98e1eabcaaaa)`(std::array< int, 3 > face)` <a id="namespacefp_1_1implementation_1a403cf9d34b4be441c2af98e1eabcaaaa"></a>
 
-#### `public template<>`  <br/>`void `[`make_face_nodes`](#Triangulator_8hpp_1a73d7bf575429a2f9499811a43588c3d3)`(std::unordered_map< std::string, `[`SimpleNodeData`](#structfp_1_1implementation_1_1SimpleNodeData)`< Real, Index >> & node_cache,Index nIter)` <a id="Triangulator_8hpp_1a73d7bf575429a2f9499811a43588c3d3"></a>
+#### `public template<>`  <br/>`void `[`make_face_nodes`](#namespacefp_1_1implementation_1a73d7bf575429a2f9499811a43588c3d3)`(std::unordered_map< std::string, `[`SimpleNodeData`](#structfp_1_1implementation_1_1SimpleNodeData)`< Real, Index >> & node_cache,Index nIter)` <a id="namespacefp_1_1implementation_1a73d7bf575429a2f9499811a43588c3d3"></a>
 
 # struct `fp::implementation::SimpleNodeData` <a id="structfp_1_1implementation_1_1SimpleNodeData"></a>
 
