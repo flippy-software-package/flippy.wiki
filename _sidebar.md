@@ -2,4 +2,4 @@
 
 [Documentation](Documentation)
 
-[User Manual](User_Manual)
+[User Manual](User Manual)
