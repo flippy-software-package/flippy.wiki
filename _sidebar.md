@@ -1,2 +1,3 @@
-[Home](home.md)
-[Documentation](docs.md)
+[Home](home)
+
+[Documentation](docs)
