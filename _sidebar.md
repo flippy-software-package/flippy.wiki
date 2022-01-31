@@ -1,5 +1,5 @@
 [Home](home)
 
-[Documentation](docs)
+[Documentation](Documentation)
 
-[User Manual](user_manual)
+[User Manual](User_Manual)
