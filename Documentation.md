@@ -197,9 +197,9 @@ This is a DUMB DATA STRUCTURE, meaning that it is not responsible for the cohere
 `public Real `[`scaled_curvature_energy`](#structfp_1_1Node_1a702e9d8c715191ea093feeb42f167adc) | 
 `public `[`vec3`](#classfp_1_1vec3)`< Real > `[`pos`](#structfp_1_1Node_1a10be91bc755ce112845d1f0a0b96c976) | 
 `public `[`vec3`](#classfp_1_1vec3)`< Real > `[`curvature_vec`](#structfp_1_1Node_1a2b801251ab545ad8d931d09583920537) | 
-`public std::vector< Index > `[`nn_ids`](#structfp_1_1Node_1ae2e0c5a97ae4f47cff41a692ac6ce79a) | 
-`public std::vector< Index > `[`verlet_list`](#structfp_1_1Node_1aff4450fcb2eb2524fcb0c9025b69bc6a) | nn_ids contains the ids of nodes that are connected to this node
+`public std::vector< Index > `[`nn_ids`](#structfp_1_1Node_1ae2e0c5a97ae4f47cff41a692ac6ce79a) | nn_ids contains the ids of nodes that are connected to this node
 `public std::vector< `[`vec3`](#classfp_1_1vec3)`< Real > > `[`nn_distances`](#structfp_1_1Node_1a7d7b5f362addd1bb5249f573b16d0a90) | Verlet list contains the ids of nodes that are close to this node.
+`public std::vector< Index > `[`verlet_list`](#structfp_1_1Node_1aff4450fcb2eb2524fcb0c9025b69bc6a) | 
 `public inline void `[`pop_nn`](#structfp_1_1Node_1acf3d0a7d0c7425beb820fb453c240ed3)`(Index to_pop_nn_id)` | 
 `public inline auto `[`find_nns_loc_pointer`](#structfp_1_1Node_1a469f3b90006faf7ee4304eee9629ceac)`(Index to_pop_nn_id)` | 
 `public inline void `[`emplace_nn_id`](#structfp_1_1Node_1aefc063b2ef6645bfea2e258260a5236a)`(Index to_emplace_nn_id,`[`vec3`](#classfp_1_1vec3)`< Real > const & to_emplace_nn_pos,Index loc_idx)` | 
@@ -222,13 +222,13 @@ This is a DUMB DATA STRUCTURE, meaning that it is not responsible for the cohere
 
 #### `public std::vector< Index > `[`nn_ids`](#structfp_1_1Node_1ae2e0c5a97ae4f47cff41a692ac6ce79a) <a id="structfp_1_1Node_1ae2e0c5a97ae4f47cff41a692ac6ce79a"></a>
 
-#### `public std::vector< Index > `[`verlet_list`](#structfp_1_1Node_1aff4450fcb2eb2524fcb0c9025b69bc6a) <a id="structfp_1_1Node_1aff4450fcb2eb2524fcb0c9025b69bc6a"></a>
-
 nn_ids contains the ids of nodes that are connected to this node
 
 #### `public std::vector< `[`vec3`](#classfp_1_1vec3)`< Real > > `[`nn_distances`](#structfp_1_1Node_1a7d7b5f362addd1bb5249f573b16d0a90) <a id="structfp_1_1Node_1a7d7b5f362addd1bb5249f573b16d0a90"></a>
 
 Verlet list contains the ids of nodes that are close to this node.
+
+#### `public std::vector< Index > `[`verlet_list`](#structfp_1_1Node_1aff4450fcb2eb2524fcb0c9025b69bc6a) <a id="structfp_1_1Node_1aff4450fcb2eb2524fcb0c9025b69bc6a"></a>
 
 #### `public inline void `[`pop_nn`](#structfp_1_1Node_1acf3d0a7d0c7425beb820fb453c240ed3)`(Index to_pop_nn_id)` <a id="structfp_1_1Node_1acf3d0a7d0c7425beb820fb453c240ed3"></a>
 
