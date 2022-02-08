@@ -9,10 +9,19 @@
 
 flippy's namespace.
 
+All class methods in flippy use similar prefix based nomenclature
+
+prefix   |description
+--------- | ---------
+calculate_   |Indicates that a calculation will happen when the method is called, which might be expensive.
+[action]_   |[action]_ could be move_ or flip_ or anyIndicates that a calculation will happen when the method is called, which might be expensive.
+
 ## Summary
 
  Members                        | Descriptions                                
 --------------------------------|---------------------------------------------
+`enum `[`TriangulationType`](#namespacefp_1a6ac3c08b4c402e40a3f270818345078a)            | 
+`class `[`fp::MonteCarloUpdater`](#classfp_1_1MonteCarloUpdater) | 
 `class `[`fp::Triangulation`](#classfp_1_1Triangulation) | Implementation of [Triangulation](#classfp_1_1Triangulation) of closed two dimensional surfaces in 3D See throughout the documentation the sources are referred to by numbers which can be looked up int the bibliography.
 `class `[`fp::vec3`](#classfp_1_1vec3) | Own implementation of a 3D vector. To keep the external dependencies low, flippy implements it's own 3D vector class with basic functionality like dot product and cross product
 `struct `[`fp::Node`](#structfp_1_1Node) | This is a DUMB DATA STRUCTURE, meaning that it is not responsible for the coherence of the data that it contains. I.e. it will never check if the curvature is the norm of the curvature vector or if the nn_ids and nn_distances are in the correct order. However it does check the data for consistency. It will match the length of nn_ids and nn_distances. And pop and add both of them together.
@@ -20,6 +29,42 @@ flippy's namespace.
 `struct `[`fp::BondFlipData`](#structfp_1_1BondFlipData) | A helper struct; keeps track of bond flips. A bond flip can be unsuccessful, e.g. if the requested two nodes that are donating an edge already have too few edges. If the flipp does happen then `common_nn_0` and `common_nn_1` record the ids of nodes that receive new common bond.
 `struct `[`fp::Neighbors`](#structfp_1_1Neighbors) | A helper struct; makes addition and subtraction on a ring easier.
 `struct `[`fp::Geometry`](#structfp_1_1Geometry) | A helper struct (template) that is used by the triangulation to pass data around in one convenient package.
+
+## Members
+
+#### `enum `[`TriangulationType`](#namespacefp_1a6ac3c08b4c402e40a3f270818345078a) <a id="namespacefp_1a6ac3c08b4c402e40a3f270818345078a"></a>
+
+ Values                         | Descriptions                                
+--------------------------------|---------------------------------------------
+SPHERICAL_TRIANGULATION            | 
+PLANAR_TRIANGULATION            | 
+
+# class `fp::MonteCarloUpdater` <a id="classfp_1_1MonteCarloUpdater"></a>
+
+## Summary
+
+ Members                        | Descriptions                                
+--------------------------------|---------------------------------------------
+`public  `[`MonteCarloUpdater`](#classfp_1_1MonteCarloUpdater_1a833e080821dc82cdd6f094ce8ad21fbb)`() = default` | 
+`public inline  `[`MonteCarloUpdater`](#classfp_1_1MonteCarloUpdater_1a8aedcdec250fbc0da3e0c21c939c8236)`(`[`fp::Triangulation`](#classfp_1_1Triangulation)`< Real, Index, triangulation_type > & triangulation_inp,EnergyFunctionParameters const & prms_inp,std::function< Real(`[`fp::Node](#structfp_1_1Node)< Real, Index > const &, [fp::Triangulation`](#classfp_1_1Triangulation)< Real, Index, triangulation_type > const &, EnergyFunctionParameters const &)`> energy_function_inp,RandomNumberEngine & rng_inp,Real min_bond_length_square_inp,Real max_bond_length_square_inp)` | 
+`public inline bool `[`move_needs_undoing`](#classfp_1_1MonteCarloUpdater_1a7e172728bb0764e21ba1e44aa76cce83)`()` | 
+`public inline bool `[`new_next_neighbour_distances_are_smaller_than_max_length`](#classfp_1_1MonteCarloUpdater_1aa6452e1bc3b213de45a9016035eb4c8b)`(`[`fp::Node`](#structfp_1_1Node)`< Real, Index > const & node,`[`fp::vec3`](#classfp_1_1vec3)`< Real > const & displacement)` | 
+`public inline void `[`move_MC_updater`](#classfp_1_1MonteCarloUpdater_1ac3e40c3b93bf2bf6f2b08291357503be)`(`[`fp::Node`](#structfp_1_1Node)`< Real, Index > const & node,`[`fp::vec3`](#classfp_1_1vec3)`< Real > const & displacement)` | 
+`public inline void `[`flip_MC_updater`](#classfp_1_1MonteCarloUpdater_1a8de725c1ae28fd44d096ffb82467b598)`(`[`fp::Node`](#structfp_1_1Node)`< Real, Index > const & node)` | 
+
+## Members
+
+#### `public  `[`MonteCarloUpdater`](#classfp_1_1MonteCarloUpdater_1a833e080821dc82cdd6f094ce8ad21fbb)`() = default` <a id="classfp_1_1MonteCarloUpdater_1a833e080821dc82cdd6f094ce8ad21fbb"></a>
+
+#### `public inline  `[`MonteCarloUpdater`](#classfp_1_1MonteCarloUpdater_1a8aedcdec250fbc0da3e0c21c939c8236)`(`[`fp::Triangulation`](#classfp_1_1Triangulation)`< Real, Index, triangulation_type > & triangulation_inp,EnergyFunctionParameters const & prms_inp,std::function< Real(`[`fp::Node](#structfp_1_1Node)< Real, Index > const &, [fp::Triangulation`](#classfp_1_1Triangulation)< Real, Index, triangulation_type > const &, EnergyFunctionParameters const &)`> energy_function_inp,RandomNumberEngine & rng_inp,Real min_bond_length_square_inp,Real max_bond_length_square_inp)` <a id="classfp_1_1MonteCarloUpdater_1a8aedcdec250fbc0da3e0c21c939c8236"></a>
+
+#### `public inline bool `[`move_needs_undoing`](#classfp_1_1MonteCarloUpdater_1a7e172728bb0764e21ba1e44aa76cce83)`()` <a id="classfp_1_1MonteCarloUpdater_1a7e172728bb0764e21ba1e44aa76cce83"></a>
+
+#### `public inline bool `[`new_next_neighbour_distances_are_smaller_than_max_length`](#classfp_1_1MonteCarloUpdater_1aa6452e1bc3b213de45a9016035eb4c8b)`(`[`fp::Node`](#structfp_1_1Node)`< Real, Index > const & node,`[`fp::vec3`](#classfp_1_1vec3)`< Real > const & displacement)` <a id="classfp_1_1MonteCarloUpdater_1aa6452e1bc3b213de45a9016035eb4c8b"></a>
+
+#### `public inline void `[`move_MC_updater`](#classfp_1_1MonteCarloUpdater_1ac3e40c3b93bf2bf6f2b08291357503be)`(`[`fp::Node`](#structfp_1_1Node)`< Real, Index > const & node,`[`fp::vec3`](#classfp_1_1vec3)`< Real > const & displacement)` <a id="classfp_1_1MonteCarloUpdater_1ac3e40c3b93bf2bf6f2b08291357503be"></a>
+
+#### `public inline void `[`flip_MC_updater`](#classfp_1_1MonteCarloUpdater_1a8de725c1ae28fd44d096ffb82467b598)`(`[`fp::Node`](#structfp_1_1Node)`< Real, Index > const & node)` <a id="classfp_1_1MonteCarloUpdater_1a8de725c1ae28fd44d096ffb82467b598"></a>
 
 # class `fp::Triangulation` <a id="classfp_1_1Triangulation"></a>
 
@@ -35,86 +80,92 @@ BIBLIOGRAPHY:
 
  Members                        | Descriptions                                
 --------------------------------|---------------------------------------------
-`public  `[`Triangulation`](#classfp_1_1Triangulation_1a2399a8eb9e819ae40b195f8eebad7f84)`() = default` | 
-`public inline  explicit `[`Triangulation`](#classfp_1_1Triangulation_1a9c5519d27c1b1cd3e3254eb3e5a69faf)`(Json const & nodes_input,Real verlet_radius)` | 
-`public inline  `[`Triangulation`](#classfp_1_1Triangulation_1a3e5bf79d937757079cf738917a0ce172)`(Json const & nodes_input,Real R_initial_input,Real verlet_radius)` | 
-`public inline  `[`Triangulation`](#classfp_1_1Triangulation_1aa024c8a0506ba013902be209f7444b34)`(Index nNodesIter,Real R_initial_input,Real verlet_radius_inp)` | 
-`public inline void `[`make_verlet_list`](#classfp_1_1Triangulation_1a6074339d464c3df01e956104ea76d0cc)`()` | 
-`public inline void `[`translate_all_nodes`](#classfp_1_1Triangulation_1a67493bce9815a4aad03a5b0599c20c14)`(`[`vec3`](#classfp_1_1vec3)`< Real > const & translation_vector)` | 
-`public inline void `[`initiate_real_mass_center`](#classfp_1_1Triangulation_1ab0d044a6e0b2449cddfea5d492f9ecfb)`()` | 
-`public inline void `[`initiate_simple_mass_center`](#classfp_1_1Triangulation_1a3ba027610115734427cb4e6435bcbd31)`()` | 
-`public inline void `[`move_node`](#classfp_1_1Triangulation_1aaa870b35bb7cf3bfce2788a7c3f5ed48)`(Index node_id,`[`vec3`](#classfp_1_1vec3)`< Real > const & displacement_vector)` | 
-`public inline void `[`emplace_before`](#classfp_1_1Triangulation_1a2af84b15c5cf26c29bf90c403bf87620)`(Index center_node_id,Index anchor_id,Index new_value)` | 
-`public inline `[`BondFlipData`](#structfp_1_1BondFlipData)`< Index > `[`flip_bond`](#classfp_1_1Triangulation_1a49d14983e5ef43be6de65cc22579b108)`(Index node_id,Index nn_id,Real min_bond_length_square,Real max_bond_length_square)` | 
-`public inline void `[`unflip_bond`](#classfp_1_1Triangulation_1aa2a7ffbd3d41650cbdc56d5470e9393c)`(Index node_id,Index nn_id,`[`BondFlipData`](#structfp_1_1BondFlipData)`< Index > const & common_nns)` | 
-`public inline `[`BondFlipData`](#structfp_1_1BondFlipData)`< Index > `[`make_the_flip`](#classfp_1_1Triangulation_1a863f83fa69a853cd899345122b0f4a92)`(Index node_id,Index nn_id,Index common_nn_j_m_1,Index common_nn_j_p_1)` | 
-`public inline void `[`update_node_geometry`](#classfp_1_1Triangulation_1a0d8b6eade6bfa698e7ef7826094d0af3)`(Index node_id)` | 
-`public inline `[`Geometry`](#structfp_1_1Geometry)`< Real, Index > `[`get_two_ring_geometry`](#classfp_1_1Triangulation_1a49de2bb47d47e7bdba9311b0dddca7d6)`(Index node_id) const` | 
-`public inline void `[`update_two_ring_geometry`](#classfp_1_1Triangulation_1a2fe343af29c85888bb2760fdc8a0463a)`(Index node_id)` | 
-`public inline void `[`ellipse_fy_cell`](#classfp_1_1Triangulation_1abc0b79119dbdbaf39df67371a0953c9e)`(Real x_stretch,Real y_stretch,Real z_stretch)` | 
-`public inline `[`Geometry`](#structfp_1_1Geometry)`< Real, Index > `[`get_diamond_geometry`](#classfp_1_1Triangulation_1a662ce0d2f1c218c512edf7797e677013)`(Index node_id,Index nn_id,Index cnn_0,Index cnn_1) const` | 
-`public inline void `[`update_diamond_geometry`](#classfp_1_1Triangulation_1acb3a113c19a6956a3e560a84086898c8)`(Index node_id,Index nn_id,Index cnn_0,Index cnn_1)` | 
-`public inline Index `[`size`](#classfp_1_1Triangulation_1a9247b2151ff3a493fcedc0704d1e10c1)`() const` | 
-`public inline const `[`Node`](#structfp_1_1Node)`< Real, Index > & `[`operator[]`](#classfp_1_1Triangulation_1a4e250bc93dc61c16a22d08a3c77be486)`(Index idx) const` | 
-`public inline const `[`vec3`](#classfp_1_1vec3)`< Real > & `[`mass_center`](#classfp_1_1Triangulation_1a67143e2b0c35f99cd3d1c8993836f00b)`() const` | 
-`public inline const `[`Nodes`](#structfp_1_1Nodes)`< Real, Index > & `[`nodes`](#classfp_1_1Triangulation_1a367eb14bb92a2b5973c54dd1f595e139)`() const` | 
-`public inline Json `[`egg_data`](#classfp_1_1Triangulation_1a7c34847d83d1b663bd46e5c1a8aa21d9)`() const` | 
-`public inline const `[`Geometry`](#structfp_1_1Geometry)`< Real, Index > & `[`global_geometry`](#classfp_1_1Triangulation_1abb52f8c1128f13628e40e394a633ea2f)`() const` | 
-`public inline void `[`make_global_geometry`](#classfp_1_1Triangulation_1ac817516dae1b60b0e24a43c42042f86d)`()` | 
+`public  `[`Triangulation`](#classfp_1_1Triangulation_1ac0042d491088b1c815667db8b19df168)`() = default` | 
+`public inline  explicit `[`Triangulation`](#classfp_1_1Triangulation_1ab21e803940915dca4750bb5bd86cd659)`(Json const & nodes_input,Real verlet_radius_inp)` | 
+`public inline  `[`Triangulation`](#classfp_1_1Triangulation_1a758e5f3e3f31aeef799219932b639ded)`(Index n_nodes_iter,Real R_initial_input,Real verlet_radius_inp)` | 
+`public inline  `[`Triangulation`](#classfp_1_1Triangulation_1a411d76190690d29b6f7040e8367b95ec)`(Index n_length,Index n_width,Real length,Real width,Real verlet_radius_inp)` | 
+`public inline void `[`initiate_advanced_geometry`](#classfp_1_1Triangulation_1a24688a2efb5fbaefabd366b70bc2d818)`()` | 
+`public inline void `[`set_verlet_radius`](#classfp_1_1Triangulation_1a81049b0ca1f364f3b6a7fa498d0a5523)`(Real R)` | 
+`public inline void `[`make_verlet_list`](#classfp_1_1Triangulation_1a7a4162ec7ad98f342eeae67ee9451b02)`()` | 
+`public inline void `[`translate_all_nodes`](#classfp_1_1Triangulation_1aaef436fe4758c409b21a135b329edc17)`(`[`vec3`](#classfp_1_1vec3)`< Real > const & translation_vector)` | 
+`public inline `[`vec3`](#classfp_1_1vec3)`< Real > const  & `[`recalculate_mass_center`](#classfp_1_1Triangulation_1a3dd99e2b43973e8adad1e4fe36ac2d94)`()` | 
+`public inline void `[`move_node`](#classfp_1_1Triangulation_1ad8102adbe7dab80cda3209844a939e30)`(Index node_id,`[`vec3`](#classfp_1_1vec3)`< Real > const & displacement_vector)` | 
+`public inline void `[`emplace_before`](#classfp_1_1Triangulation_1a11ee6051e9db388def8aaed68b1841d4)`(Index center_node_id,Index anchor_id,Index new_value)` | 
+`public inline `[`BondFlipData`](#structfp_1_1BondFlipData)`< Index > `[`flip_bond`](#classfp_1_1Triangulation_1aa9d83c27b15acaed240f87aff1dc632a)`(Index node_id,Index nn_id,Real min_bond_length_square,Real max_bond_length_square)` | 
+`public inline void `[`unflip_bond`](#classfp_1_1Triangulation_1a5d1ec431a7a0040d7963e4297a80faaa)`(Index node_id,Index nn_id,`[`BondFlipData`](#structfp_1_1BondFlipData)`< Index > const & common_nns)` | 
+`public inline `[`BondFlipData`](#structfp_1_1BondFlipData)`< Index > `[`flip_bond_unchecked`](#classfp_1_1Triangulation_1a917e72697ef96230bedb8c3d807eea89)`(Index node_id,Index nn_id,Index common_nn_j_m_1,Index common_nn_j_p_1)` | 
+`public inline void `[`update_bulk_node_geometry`](#classfp_1_1Triangulation_1a5d5763865ac706a2e800ed306d070d68)`(Index node_id)` | 
+`public inline `[`Geometry`](#structfp_1_1Geometry)`< Real, Index > `[`get_two_ring_geometry`](#classfp_1_1Triangulation_1abb7abbede903b6fa3ba0e663d8244074)`(Index node_id) const` | 
+`public inline void `[`update_two_ring_geometry`](#classfp_1_1Triangulation_1a1d7b2a1e57f742d1d401eeb09b057beb)`(Index node_id)` | 
+`public inline void `[`scale_node_coordinates`](#classfp_1_1Triangulation_1a692685c96cd6a0cdba72b50adf3fb49b)`(Real x_stretch,Real y_stretch,Real z_stretch)` | 
+`public inline `[`Geometry`](#structfp_1_1Geometry)`< Real, Index > `[`calculate_diamond_geometry`](#classfp_1_1Triangulation_1ae0ccdcbff605321fb69161045874ba47)`(Index node_id,Index nn_id,Index cnn_0,Index cnn_1) const` | 
+`public inline void `[`update_diamond_geometry`](#classfp_1_1Triangulation_1a762c6430c00d719a8ea5a4a3e89715a8)`(Index node_id,Index nn_id,Index cnn_0,Index cnn_1)` | 
+`public inline Index `[`size`](#classfp_1_1Triangulation_1a6622782e18f9333c65cfc2403d8a5bfe)`() const` | 
+`public inline const `[`Node`](#structfp_1_1Node)`< Real, Index > & `[`operator[]`](#classfp_1_1Triangulation_1a05ed6267e12ac94d05c636b185c55d9c)`(Index idx) const` | 
+`public inline const `[`vec3`](#classfp_1_1vec3)`< Real > & `[`mass_center`](#classfp_1_1Triangulation_1af12aa04314f812f23c55878017544c15)`() const` | 
+`public inline const `[`Nodes`](#structfp_1_1Nodes)`< Real, Index > & `[`nodes`](#classfp_1_1Triangulation_1abd33c999e6eb8813e85bafaf923ae9d5)`() const` | 
+`public inline Json `[`egg_data`](#classfp_1_1Triangulation_1afa7cdd3193cb421e7298e300553465e1)`() const` | 
+`public inline const `[`Geometry`](#structfp_1_1Geometry)`< Real, Index > & `[`global_geometry`](#classfp_1_1Triangulation_1a656105d8a87f41ef617c2c72cddfe393)`() const` | 
+`public inline void `[`make_global_geometry`](#classfp_1_1Triangulation_1a1afce8afd92f1b88fb15ce7d9cb31edd)`()` | 
+`public inline void `[`update_boundary_node_geometry`](#classfp_1_1Triangulation_1a6ad51f097deab1674fce1800d2f2cf31)`(Index node_id)` | 
 
 ## Members
 
-#### `public  `[`Triangulation`](#classfp_1_1Triangulation_1a2399a8eb9e819ae40b195f8eebad7f84)`() = default` <a id="classfp_1_1Triangulation_1a2399a8eb9e819ae40b195f8eebad7f84"></a>
+#### `public  `[`Triangulation`](#classfp_1_1Triangulation_1ac0042d491088b1c815667db8b19df168)`() = default` <a id="classfp_1_1Triangulation_1ac0042d491088b1c815667db8b19df168"></a>
 
-#### `public inline  explicit `[`Triangulation`](#classfp_1_1Triangulation_1a9c5519d27c1b1cd3e3254eb3e5a69faf)`(Json const & nodes_input,Real verlet_radius)` <a id="classfp_1_1Triangulation_1a9c5519d27c1b1cd3e3254eb3e5a69faf"></a>
+#### `public inline  explicit `[`Triangulation`](#classfp_1_1Triangulation_1ab21e803940915dca4750bb5bd86cd659)`(Json const & nodes_input,Real verlet_radius_inp)` <a id="classfp_1_1Triangulation_1ab21e803940915dca4750bb5bd86cd659"></a>
 
-#### `public inline  `[`Triangulation`](#classfp_1_1Triangulation_1a3e5bf79d937757079cf738917a0ce172)`(Json const & nodes_input,Real R_initial_input,Real verlet_radius)` <a id="classfp_1_1Triangulation_1a3e5bf79d937757079cf738917a0ce172"></a>
+#### `public inline  `[`Triangulation`](#classfp_1_1Triangulation_1a758e5f3e3f31aeef799219932b639ded)`(Index n_nodes_iter,Real R_initial_input,Real verlet_radius_inp)` <a id="classfp_1_1Triangulation_1a758e5f3e3f31aeef799219932b639ded"></a>
 
-#### `public inline  `[`Triangulation`](#classfp_1_1Triangulation_1aa024c8a0506ba013902be209f7444b34)`(Index nNodesIter,Real R_initial_input,Real verlet_radius_inp)` <a id="classfp_1_1Triangulation_1aa024c8a0506ba013902be209f7444b34"></a>
+#### `public inline  `[`Triangulation`](#classfp_1_1Triangulation_1a411d76190690d29b6f7040e8367b95ec)`(Index n_length,Index n_width,Real length,Real width,Real verlet_radius_inp)` <a id="classfp_1_1Triangulation_1a411d76190690d29b6f7040e8367b95ec"></a>
 
-#### `public inline void `[`make_verlet_list`](#classfp_1_1Triangulation_1a6074339d464c3df01e956104ea76d0cc)`()` <a id="classfp_1_1Triangulation_1a6074339d464c3df01e956104ea76d0cc"></a>
+#### `public inline void `[`initiate_advanced_geometry`](#classfp_1_1Triangulation_1a24688a2efb5fbaefabd366b70bc2d818)`()` <a id="classfp_1_1Triangulation_1a24688a2efb5fbaefabd366b70bc2d818"></a>
 
-#### `public inline void `[`translate_all_nodes`](#classfp_1_1Triangulation_1a67493bce9815a4aad03a5b0599c20c14)`(`[`vec3`](#classfp_1_1vec3)`< Real > const & translation_vector)` <a id="classfp_1_1Triangulation_1a67493bce9815a4aad03a5b0599c20c14"></a>
+#### `public inline void `[`set_verlet_radius`](#classfp_1_1Triangulation_1a81049b0ca1f364f3b6a7fa498d0a5523)`(Real R)` <a id="classfp_1_1Triangulation_1a81049b0ca1f364f3b6a7fa498d0a5523"></a>
 
-#### `public inline void `[`initiate_real_mass_center`](#classfp_1_1Triangulation_1ab0d044a6e0b2449cddfea5d492f9ecfb)`()` <a id="classfp_1_1Triangulation_1ab0d044a6e0b2449cddfea5d492f9ecfb"></a>
+#### `public inline void `[`make_verlet_list`](#classfp_1_1Triangulation_1a7a4162ec7ad98f342eeae67ee9451b02)`()` <a id="classfp_1_1Triangulation_1a7a4162ec7ad98f342eeae67ee9451b02"></a>
 
-#### `public inline void `[`initiate_simple_mass_center`](#classfp_1_1Triangulation_1a3ba027610115734427cb4e6435bcbd31)`()` <a id="classfp_1_1Triangulation_1a3ba027610115734427cb4e6435bcbd31"></a>
+#### `public inline void `[`translate_all_nodes`](#classfp_1_1Triangulation_1aaef436fe4758c409b21a135b329edc17)`(`[`vec3`](#classfp_1_1vec3)`< Real > const & translation_vector)` <a id="classfp_1_1Triangulation_1aaef436fe4758c409b21a135b329edc17"></a>
 
-#### `public inline void `[`move_node`](#classfp_1_1Triangulation_1aaa870b35bb7cf3bfce2788a7c3f5ed48)`(Index node_id,`[`vec3`](#classfp_1_1vec3)`< Real > const & displacement_vector)` <a id="classfp_1_1Triangulation_1aaa870b35bb7cf3bfce2788a7c3f5ed48"></a>
+#### `public inline `[`vec3`](#classfp_1_1vec3)`< Real > const  & `[`recalculate_mass_center`](#classfp_1_1Triangulation_1a3dd99e2b43973e8adad1e4fe36ac2d94)`()` <a id="classfp_1_1Triangulation_1a3dd99e2b43973e8adad1e4fe36ac2d94"></a>
 
-#### `public inline void `[`emplace_before`](#classfp_1_1Triangulation_1a2af84b15c5cf26c29bf90c403bf87620)`(Index center_node_id,Index anchor_id,Index new_value)` <a id="classfp_1_1Triangulation_1a2af84b15c5cf26c29bf90c403bf87620"></a>
+#### `public inline void `[`move_node`](#classfp_1_1Triangulation_1ad8102adbe7dab80cda3209844a939e30)`(Index node_id,`[`vec3`](#classfp_1_1vec3)`< Real > const & displacement_vector)` <a id="classfp_1_1Triangulation_1ad8102adbe7dab80cda3209844a939e30"></a>
 
-#### `public inline `[`BondFlipData`](#structfp_1_1BondFlipData)`< Index > `[`flip_bond`](#classfp_1_1Triangulation_1a49d14983e5ef43be6de65cc22579b108)`(Index node_id,Index nn_id,Real min_bond_length_square,Real max_bond_length_square)` <a id="classfp_1_1Triangulation_1a49d14983e5ef43be6de65cc22579b108"></a>
+#### `public inline void `[`emplace_before`](#classfp_1_1Triangulation_1a11ee6051e9db388def8aaed68b1841d4)`(Index center_node_id,Index anchor_id,Index new_value)` <a id="classfp_1_1Triangulation_1a11ee6051e9db388def8aaed68b1841d4"></a>
 
-#### `public inline void `[`unflip_bond`](#classfp_1_1Triangulation_1aa2a7ffbd3d41650cbdc56d5470e9393c)`(Index node_id,Index nn_id,`[`BondFlipData`](#structfp_1_1BondFlipData)`< Index > const & common_nns)` <a id="classfp_1_1Triangulation_1aa2a7ffbd3d41650cbdc56d5470e9393c"></a>
+#### `public inline `[`BondFlipData`](#structfp_1_1BondFlipData)`< Index > `[`flip_bond`](#classfp_1_1Triangulation_1aa9d83c27b15acaed240f87aff1dc632a)`(Index node_id,Index nn_id,Real min_bond_length_square,Real max_bond_length_square)` <a id="classfp_1_1Triangulation_1aa9d83c27b15acaed240f87aff1dc632a"></a>
 
-#### `public inline `[`BondFlipData`](#structfp_1_1BondFlipData)`< Index > `[`make_the_flip`](#classfp_1_1Triangulation_1a863f83fa69a853cd899345122b0f4a92)`(Index node_id,Index nn_id,Index common_nn_j_m_1,Index common_nn_j_p_1)` <a id="classfp_1_1Triangulation_1a863f83fa69a853cd899345122b0f4a92"></a>
+#### `public inline void `[`unflip_bond`](#classfp_1_1Triangulation_1a5d1ec431a7a0040d7963e4297a80faaa)`(Index node_id,Index nn_id,`[`BondFlipData`](#structfp_1_1BondFlipData)`< Index > const & common_nns)` <a id="classfp_1_1Triangulation_1a5d1ec431a7a0040d7963e4297a80faaa"></a>
 
-#### `public inline void `[`update_node_geometry`](#classfp_1_1Triangulation_1a0d8b6eade6bfa698e7ef7826094d0af3)`(Index node_id)` <a id="classfp_1_1Triangulation_1a0d8b6eade6bfa698e7ef7826094d0af3"></a>
+#### `public inline `[`BondFlipData`](#structfp_1_1BondFlipData)`< Index > `[`flip_bond_unchecked`](#classfp_1_1Triangulation_1a917e72697ef96230bedb8c3d807eea89)`(Index node_id,Index nn_id,Index common_nn_j_m_1,Index common_nn_j_p_1)` <a id="classfp_1_1Triangulation_1a917e72697ef96230bedb8c3d807eea89"></a>
 
-#### `public inline `[`Geometry`](#structfp_1_1Geometry)`< Real, Index > `[`get_two_ring_geometry`](#classfp_1_1Triangulation_1a49de2bb47d47e7bdba9311b0dddca7d6)`(Index node_id) const` <a id="classfp_1_1Triangulation_1a49de2bb47d47e7bdba9311b0dddca7d6"></a>
+#### `public inline void `[`update_bulk_node_geometry`](#classfp_1_1Triangulation_1a5d5763865ac706a2e800ed306d070d68)`(Index node_id)` <a id="classfp_1_1Triangulation_1a5d5763865ac706a2e800ed306d070d68"></a>
 
-#### `public inline void `[`update_two_ring_geometry`](#classfp_1_1Triangulation_1a2fe343af29c85888bb2760fdc8a0463a)`(Index node_id)` <a id="classfp_1_1Triangulation_1a2fe343af29c85888bb2760fdc8a0463a"></a>
+#### `public inline `[`Geometry`](#structfp_1_1Geometry)`< Real, Index > `[`get_two_ring_geometry`](#classfp_1_1Triangulation_1abb7abbede903b6fa3ba0e663d8244074)`(Index node_id) const` <a id="classfp_1_1Triangulation_1abb7abbede903b6fa3ba0e663d8244074"></a>
 
-#### `public inline void `[`ellipse_fy_cell`](#classfp_1_1Triangulation_1abc0b79119dbdbaf39df67371a0953c9e)`(Real x_stretch,Real y_stretch,Real z_stretch)` <a id="classfp_1_1Triangulation_1abc0b79119dbdbaf39df67371a0953c9e"></a>
+#### `public inline void `[`update_two_ring_geometry`](#classfp_1_1Triangulation_1a1d7b2a1e57f742d1d401eeb09b057beb)`(Index node_id)` <a id="classfp_1_1Triangulation_1a1d7b2a1e57f742d1d401eeb09b057beb"></a>
 
-#### `public inline `[`Geometry`](#structfp_1_1Geometry)`< Real, Index > `[`get_diamond_geometry`](#classfp_1_1Triangulation_1a662ce0d2f1c218c512edf7797e677013)`(Index node_id,Index nn_id,Index cnn_0,Index cnn_1) const` <a id="classfp_1_1Triangulation_1a662ce0d2f1c218c512edf7797e677013"></a>
+#### `public inline void `[`scale_node_coordinates`](#classfp_1_1Triangulation_1a692685c96cd6a0cdba72b50adf3fb49b)`(Real x_stretch,Real y_stretch,Real z_stretch)` <a id="classfp_1_1Triangulation_1a692685c96cd6a0cdba72b50adf3fb49b"></a>
 
-#### `public inline void `[`update_diamond_geometry`](#classfp_1_1Triangulation_1acb3a113c19a6956a3e560a84086898c8)`(Index node_id,Index nn_id,Index cnn_0,Index cnn_1)` <a id="classfp_1_1Triangulation_1acb3a113c19a6956a3e560a84086898c8"></a>
+#### `public inline `[`Geometry`](#structfp_1_1Geometry)`< Real, Index > `[`calculate_diamond_geometry`](#classfp_1_1Triangulation_1ae0ccdcbff605321fb69161045874ba47)`(Index node_id,Index nn_id,Index cnn_0,Index cnn_1) const` <a id="classfp_1_1Triangulation_1ae0ccdcbff605321fb69161045874ba47"></a>
 
-#### `public inline Index `[`size`](#classfp_1_1Triangulation_1a9247b2151ff3a493fcedc0704d1e10c1)`() const` <a id="classfp_1_1Triangulation_1a9247b2151ff3a493fcedc0704d1e10c1"></a>
+#### `public inline void `[`update_diamond_geometry`](#classfp_1_1Triangulation_1a762c6430c00d719a8ea5a4a3e89715a8)`(Index node_id,Index nn_id,Index cnn_0,Index cnn_1)` <a id="classfp_1_1Triangulation_1a762c6430c00d719a8ea5a4a3e89715a8"></a>
 
-#### `public inline const `[`Node`](#structfp_1_1Node)`< Real, Index > & `[`operator[]`](#classfp_1_1Triangulation_1a4e250bc93dc61c16a22d08a3c77be486)`(Index idx) const` <a id="classfp_1_1Triangulation_1a4e250bc93dc61c16a22d08a3c77be486"></a>
+#### `public inline Index `[`size`](#classfp_1_1Triangulation_1a6622782e18f9333c65cfc2403d8a5bfe)`() const` <a id="classfp_1_1Triangulation_1a6622782e18f9333c65cfc2403d8a5bfe"></a>
 
-#### `public inline const `[`vec3`](#classfp_1_1vec3)`< Real > & `[`mass_center`](#classfp_1_1Triangulation_1a67143e2b0c35f99cd3d1c8993836f00b)`() const` <a id="classfp_1_1Triangulation_1a67143e2b0c35f99cd3d1c8993836f00b"></a>
+#### `public inline const `[`Node`](#structfp_1_1Node)`< Real, Index > & `[`operator[]`](#classfp_1_1Triangulation_1a05ed6267e12ac94d05c636b185c55d9c)`(Index idx) const` <a id="classfp_1_1Triangulation_1a05ed6267e12ac94d05c636b185c55d9c"></a>
 
-#### `public inline const `[`Nodes`](#structfp_1_1Nodes)`< Real, Index > & `[`nodes`](#classfp_1_1Triangulation_1a367eb14bb92a2b5973c54dd1f595e139)`() const` <a id="classfp_1_1Triangulation_1a367eb14bb92a2b5973c54dd1f595e139"></a>
+#### `public inline const `[`vec3`](#classfp_1_1vec3)`< Real > & `[`mass_center`](#classfp_1_1Triangulation_1af12aa04314f812f23c55878017544c15)`() const` <a id="classfp_1_1Triangulation_1af12aa04314f812f23c55878017544c15"></a>
 
-#### `public inline Json `[`egg_data`](#classfp_1_1Triangulation_1a7c34847d83d1b663bd46e5c1a8aa21d9)`() const` <a id="classfp_1_1Triangulation_1a7c34847d83d1b663bd46e5c1a8aa21d9"></a>
+#### `public inline const `[`Nodes`](#structfp_1_1Nodes)`< Real, Index > & `[`nodes`](#classfp_1_1Triangulation_1abd33c999e6eb8813e85bafaf923ae9d5)`() const` <a id="classfp_1_1Triangulation_1abd33c999e6eb8813e85bafaf923ae9d5"></a>
 
-#### `public inline const `[`Geometry`](#structfp_1_1Geometry)`< Real, Index > & `[`global_geometry`](#classfp_1_1Triangulation_1abb52f8c1128f13628e40e394a633ea2f)`() const` <a id="classfp_1_1Triangulation_1abb52f8c1128f13628e40e394a633ea2f"></a>
+#### `public inline Json `[`egg_data`](#classfp_1_1Triangulation_1afa7cdd3193cb421e7298e300553465e1)`() const` <a id="classfp_1_1Triangulation_1afa7cdd3193cb421e7298e300553465e1"></a>
 
-#### `public inline void `[`make_global_geometry`](#classfp_1_1Triangulation_1ac817516dae1b60b0e24a43c42042f86d)`()` <a id="classfp_1_1Triangulation_1ac817516dae1b60b0e24a43c42042f86d"></a>
+#### `public inline const `[`Geometry`](#structfp_1_1Geometry)`< Real, Index > & `[`global_geometry`](#classfp_1_1Triangulation_1a656105d8a87f41ef617c2c72cddfe393)`() const` <a id="classfp_1_1Triangulation_1a656105d8a87f41ef617c2c72cddfe393"></a>
+
+#### `public inline void `[`make_global_geometry`](#classfp_1_1Triangulation_1a1afce8afd92f1b88fb15ce7d9cb31edd)`()` <a id="classfp_1_1Triangulation_1a1afce8afd92f1b88fb15ce7d9cb31edd"></a>
+
+#### `public inline void `[`update_boundary_node_geometry`](#classfp_1_1Triangulation_1a6ad51f097deab1674fce1800d2f2cf31)`(Index node_id)` <a id="classfp_1_1Triangulation_1a6ad51f097deab1674fce1800d2f2cf31"></a>
 
 # class `fp::vec3` <a id="classfp_1_1vec3"></a>
 
@@ -135,53 +186,53 @@ fp::vec3<double> v2{0,0,1};
 
  Members                        | Descriptions                                
 --------------------------------|---------------------------------------------
-`public Type `[`x`](#classfp_1_1vec3_1acc170a886bb6c9dea44fa97cb4a138dd) | 
-`public Type `[`y`](#classfp_1_1vec3_1ad087573320ce961ad5497b5900a39428) | 
-`public Type `[`z`](#classfp_1_1vec3_1a73b190f388969824984efb004f835e82) | 
-`public inline void `[`add`](#classfp_1_1vec3_1aa8969b650a06c0ea6a9d24a0635ef163)`(`[`vec3`](#classfp_1_1vec3)`< Type > const & v)` | 
-`public inline void `[`subtract`](#classfp_1_1vec3_1ad5e0c82d7672942d57e58ce0f2b88e4b)`(`[`vec3`](#classfp_1_1vec3)`< Type > const & v)` | 
-`public inline void `[`scale`](#classfp_1_1vec3_1acbd2fb08570fc511d84fbad5fc06ecda)`(Type s)` | 
-`public inline Type `[`dot`](#classfp_1_1vec3_1a04f422cd9dd5ed56c148f1ea4340373b)`(`[`vec3`](#classfp_1_1vec3)`< Type > const & v) const` | 
-`public inline constexpr std::size_t `[`size`](#classfp_1_1vec3_1aaad93a76575e11253c5e292fc69f862c)`() const` | 
-`public inline `[`vec3`](#classfp_1_1vec3)`< Type > `[`cross`](#classfp_1_1vec3_1a16e5e225deca47f98b9941ea5ad3c471)`(`[`vec3`](#classfp_1_1vec3)`< Type > const & other) const` | 
-`public inline Type `[`norm`](#classfp_1_1vec3_1a3f47055c59ace4c0cb39f2a247476fc3)`() const` | 
-`public inline Type `[`norm_square`](#classfp_1_1vec3_1ae59375c0aa9f6cf93c15e348496fd83d)`() const` | 
-`public inline void `[`normalize`](#classfp_1_1vec3_1a65599285a39c62b07032b93f87946e7f)`()` | 
-`public bool `[`operator==`](#classfp_1_1vec3_1a2201821c3ef096f31e2c48918169641a)`(`[`vec3`](#classfp_1_1vec3)`< Type > const & other) const = default` | 
-`public template<>`  <br/>`inline requires std::is_integral_v< Index > Type & `[`operator[]`](#classfp_1_1vec3_1af86ffe88263450944c4bfc369774acf9)`(Index idx)` | 
-`public template<>`  <br/>`inline requires std::is_integral_v< Index > const Type & `[`operator[]`](#classfp_1_1vec3_1ab219b3ed347c80f34cfc8373243b19fc)`(Index idx) const` | 
+`public Real `[`x`](#classfp_1_1vec3_1ae5ce71c3ddb550e4e040950462e5b5d4) | 
+`public Real `[`y`](#classfp_1_1vec3_1a9d726ab99a57c65998f22bcdd12227cf) | 
+`public Real `[`z`](#classfp_1_1vec3_1a5e845f97a31bd5f821a0e4f92ca4c4b3) | 
+`public inline void `[`add`](#classfp_1_1vec3_1ab7964ed013305de8ec59574cff83fa50)`(`[`vec3`](#classfp_1_1vec3)`< Real > const & v)` | 
+`public inline void `[`subtract`](#classfp_1_1vec3_1a61388588fcc141bd691b0c1c25e201a2)`(`[`vec3`](#classfp_1_1vec3)`< Real > const & v)` | 
+`public inline void `[`scale`](#classfp_1_1vec3_1ab50f5353d9f81d47a0a5b87efc7ad056)`(Real s)` | 
+`public inline Real `[`dot`](#classfp_1_1vec3_1a3097ff5c62f8bb0da1c5e87fb9384da9)`(`[`vec3`](#classfp_1_1vec3)`< Real > const & v) const` | 
+`public inline constexpr std::size_t `[`size`](#classfp_1_1vec3_1a19f1aaf1e61b599d434aaa89e0e58351)`() const` | 
+`public inline `[`vec3`](#classfp_1_1vec3)`< Real > `[`cross`](#classfp_1_1vec3_1a588350d6eedd76bd79bc81088d69a86c)`(`[`vec3`](#classfp_1_1vec3)`< Real > const & other) const` | 
+`public inline Real `[`norm`](#classfp_1_1vec3_1a8568d337f067bd43b63508174f047df2)`() const` | 
+`public inline Real `[`norm_square`](#classfp_1_1vec3_1a8f4f85470de85d92876fe2c93ea0f425)`() const` | 
+`public inline void `[`normalize`](#classfp_1_1vec3_1a14ce0658234909645adcdce9010daa0f)`()` | 
+`public bool `[`operator==`](#classfp_1_1vec3_1aa367e797c70bc3efd3808c492b42a7cf)`(`[`vec3`](#classfp_1_1vec3)`< Real > const & other) const = default` | 
+`public template<>`  <br/>`inline requires std::is_integral_v< Index > Real & `[`operator[]`](#classfp_1_1vec3_1ac5b9e3c98668baa66a239eef417c5bc4)`(Index idx)` | 
+`public template<>`  <br/>`inline requires std::is_integral_v< Index > const Real & `[`operator[]`](#classfp_1_1vec3_1a2f66833f99b282b95b2a5b530fc6cd9f)`(Index idx) const` | 
 
 ## Members
 
-#### `public Type `[`x`](#classfp_1_1vec3_1acc170a886bb6c9dea44fa97cb4a138dd) <a id="classfp_1_1vec3_1acc170a886bb6c9dea44fa97cb4a138dd"></a>
+#### `public Real `[`x`](#classfp_1_1vec3_1ae5ce71c3ddb550e4e040950462e5b5d4) <a id="classfp_1_1vec3_1ae5ce71c3ddb550e4e040950462e5b5d4"></a>
 
-#### `public Type `[`y`](#classfp_1_1vec3_1ad087573320ce961ad5497b5900a39428) <a id="classfp_1_1vec3_1ad087573320ce961ad5497b5900a39428"></a>
+#### `public Real `[`y`](#classfp_1_1vec3_1a9d726ab99a57c65998f22bcdd12227cf) <a id="classfp_1_1vec3_1a9d726ab99a57c65998f22bcdd12227cf"></a>
 
-#### `public Type `[`z`](#classfp_1_1vec3_1a73b190f388969824984efb004f835e82) <a id="classfp_1_1vec3_1a73b190f388969824984efb004f835e82"></a>
+#### `public Real `[`z`](#classfp_1_1vec3_1a5e845f97a31bd5f821a0e4f92ca4c4b3) <a id="classfp_1_1vec3_1a5e845f97a31bd5f821a0e4f92ca4c4b3"></a>
 
-#### `public inline void `[`add`](#classfp_1_1vec3_1aa8969b650a06c0ea6a9d24a0635ef163)`(`[`vec3`](#classfp_1_1vec3)`< Type > const & v)` <a id="classfp_1_1vec3_1aa8969b650a06c0ea6a9d24a0635ef163"></a>
+#### `public inline void `[`add`](#classfp_1_1vec3_1ab7964ed013305de8ec59574cff83fa50)`(`[`vec3`](#classfp_1_1vec3)`< Real > const & v)` <a id="classfp_1_1vec3_1ab7964ed013305de8ec59574cff83fa50"></a>
 
-#### `public inline void `[`subtract`](#classfp_1_1vec3_1ad5e0c82d7672942d57e58ce0f2b88e4b)`(`[`vec3`](#classfp_1_1vec3)`< Type > const & v)` <a id="classfp_1_1vec3_1ad5e0c82d7672942d57e58ce0f2b88e4b"></a>
+#### `public inline void `[`subtract`](#classfp_1_1vec3_1a61388588fcc141bd691b0c1c25e201a2)`(`[`vec3`](#classfp_1_1vec3)`< Real > const & v)` <a id="classfp_1_1vec3_1a61388588fcc141bd691b0c1c25e201a2"></a>
 
-#### `public inline void `[`scale`](#classfp_1_1vec3_1acbd2fb08570fc511d84fbad5fc06ecda)`(Type s)` <a id="classfp_1_1vec3_1acbd2fb08570fc511d84fbad5fc06ecda"></a>
+#### `public inline void `[`scale`](#classfp_1_1vec3_1ab50f5353d9f81d47a0a5b87efc7ad056)`(Real s)` <a id="classfp_1_1vec3_1ab50f5353d9f81d47a0a5b87efc7ad056"></a>
 
-#### `public inline Type `[`dot`](#classfp_1_1vec3_1a04f422cd9dd5ed56c148f1ea4340373b)`(`[`vec3`](#classfp_1_1vec3)`< Type > const & v) const` <a id="classfp_1_1vec3_1a04f422cd9dd5ed56c148f1ea4340373b"></a>
+#### `public inline Real `[`dot`](#classfp_1_1vec3_1a3097ff5c62f8bb0da1c5e87fb9384da9)`(`[`vec3`](#classfp_1_1vec3)`< Real > const & v) const` <a id="classfp_1_1vec3_1a3097ff5c62f8bb0da1c5e87fb9384da9"></a>
 
-#### `public inline constexpr std::size_t `[`size`](#classfp_1_1vec3_1aaad93a76575e11253c5e292fc69f862c)`() const` <a id="classfp_1_1vec3_1aaad93a76575e11253c5e292fc69f862c"></a>
+#### `public inline constexpr std::size_t `[`size`](#classfp_1_1vec3_1a19f1aaf1e61b599d434aaa89e0e58351)`() const` <a id="classfp_1_1vec3_1a19f1aaf1e61b599d434aaa89e0e58351"></a>
 
-#### `public inline `[`vec3`](#classfp_1_1vec3)`< Type > `[`cross`](#classfp_1_1vec3_1a16e5e225deca47f98b9941ea5ad3c471)`(`[`vec3`](#classfp_1_1vec3)`< Type > const & other) const` <a id="classfp_1_1vec3_1a16e5e225deca47f98b9941ea5ad3c471"></a>
+#### `public inline `[`vec3`](#classfp_1_1vec3)`< Real > `[`cross`](#classfp_1_1vec3_1a588350d6eedd76bd79bc81088d69a86c)`(`[`vec3`](#classfp_1_1vec3)`< Real > const & other) const` <a id="classfp_1_1vec3_1a588350d6eedd76bd79bc81088d69a86c"></a>
 
-#### `public inline Type `[`norm`](#classfp_1_1vec3_1a3f47055c59ace4c0cb39f2a247476fc3)`() const` <a id="classfp_1_1vec3_1a3f47055c59ace4c0cb39f2a247476fc3"></a>
+#### `public inline Real `[`norm`](#classfp_1_1vec3_1a8568d337f067bd43b63508174f047df2)`() const` <a id="classfp_1_1vec3_1a8568d337f067bd43b63508174f047df2"></a>
 
-#### `public inline Type `[`norm_square`](#classfp_1_1vec3_1ae59375c0aa9f6cf93c15e348496fd83d)`() const` <a id="classfp_1_1vec3_1ae59375c0aa9f6cf93c15e348496fd83d"></a>
+#### `public inline Real `[`norm_square`](#classfp_1_1vec3_1a8f4f85470de85d92876fe2c93ea0f425)`() const` <a id="classfp_1_1vec3_1a8f4f85470de85d92876fe2c93ea0f425"></a>
 
-#### `public inline void `[`normalize`](#classfp_1_1vec3_1a65599285a39c62b07032b93f87946e7f)`()` <a id="classfp_1_1vec3_1a65599285a39c62b07032b93f87946e7f"></a>
+#### `public inline void `[`normalize`](#classfp_1_1vec3_1a14ce0658234909645adcdce9010daa0f)`()` <a id="classfp_1_1vec3_1a14ce0658234909645adcdce9010daa0f"></a>
 
-#### `public bool `[`operator==`](#classfp_1_1vec3_1a2201821c3ef096f31e2c48918169641a)`(`[`vec3`](#classfp_1_1vec3)`< Type > const & other) const = default` <a id="classfp_1_1vec3_1a2201821c3ef096f31e2c48918169641a"></a>
+#### `public bool `[`operator==`](#classfp_1_1vec3_1aa367e797c70bc3efd3808c492b42a7cf)`(`[`vec3`](#classfp_1_1vec3)`< Real > const & other) const = default` <a id="classfp_1_1vec3_1aa367e797c70bc3efd3808c492b42a7cf"></a>
 
-#### `public template<>`  <br/>`inline requires std::is_integral_v< Index > Type & `[`operator[]`](#classfp_1_1vec3_1af86ffe88263450944c4bfc369774acf9)`(Index idx)` <a id="classfp_1_1vec3_1af86ffe88263450944c4bfc369774acf9"></a>
+#### `public template<>`  <br/>`inline requires std::is_integral_v< Index > Real & `[`operator[]`](#classfp_1_1vec3_1ac5b9e3c98668baa66a239eef417c5bc4)`(Index idx)` <a id="classfp_1_1vec3_1ac5b9e3c98668baa66a239eef417c5bc4"></a>
 
-#### `public template<>`  <br/>`inline requires std::is_integral_v< Index > const Type & `[`operator[]`](#classfp_1_1vec3_1ab219b3ed347c80f34cfc8373243b19fc)`(Index idx) const` <a id="classfp_1_1vec3_1ab219b3ed347c80f34cfc8373243b19fc"></a>
+#### `public template<>`  <br/>`inline requires std::is_integral_v< Index > const Real & `[`operator[]`](#classfp_1_1vec3_1a2f66833f99b282b95b2a5b530fc6cd9f)`(Index idx) const` <a id="classfp_1_1vec3_1a2f66833f99b282b95b2a5b530fc6cd9f"></a>
 
 # struct `fp::Node` <a id="structfp_1_1Node"></a>
 
@@ -248,9 +299,8 @@ Verlet list contains the ids of nodes that are close to this node.
 --------------------------------|---------------------------------------------
 `public std::vector< `[`Node`](#structfp_1_1Node)`< Real, Index > > `[`data`](#structfp_1_1Nodes_1af791310b96e308cbf01b4b76143de337) | 
 `public  `[`Nodes`](#structfp_1_1Nodes_1ab29b1bbd7bae02bdda2a0a94581235bb)`() = default` | 
-`public inline  `[`Nodes`](#structfp_1_1Nodes_1a3deb88f892d9a3ee1c9ba1886ba1c719)`(std::vector< `[`Node`](#structfp_1_1Node)`< Real, Index >> data_inp,Real verlet_radius_inp)` | 
-`public inline  explicit `[`Nodes`](#structfp_1_1Nodes_1abfa3c69f2692b6abaef71edba96a4c9a)`(Json const & node_dict,Real verlet_radius_inp)` | 
-`public inline void `[`make_verlet_list`](#structfp_1_1Nodes_1adada47a638623a908229cbd810fbf715)`()` | 
+`public inline  explicit `[`Nodes`](#structfp_1_1Nodes_1ac9b3f836a462f04a32ca521d474a2f2a)`(std::vector< `[`Node`](#structfp_1_1Node)`< Real, Index >> data_inp)` | 
+`public inline  explicit `[`Nodes`](#structfp_1_1Nodes_1aeab72aa27fd66417ac8d5d0c9d000be6)`(Json const & node_dict)` | 
 `public inline std::vector< `[`Node`](#structfp_1_1Node)`< Real, Index > >::iterator `[`begin`](#structfp_1_1Nodes_1a03cd2b7ca85a7b12e82416a371371a68)`()` | 
 `public inline std::vector< `[`Node`](#structfp_1_1Node)`< Real, Index > >::const_iterator `[`begin`](#structfp_1_1Nodes_1ae20b9f8d46199aa125c84cf89b13141d)`() const` | 
 `public inline std::vector< `[`Node`](#structfp_1_1Node)`< Real, Index > >::iterator `[`end`](#structfp_1_1Nodes_1a91397ce47662d0a9aeaae325b39830bb)`()` | 
@@ -289,11 +339,9 @@ Verlet list contains the ids of nodes that are close to this node.
 
 #### `public  `[`Nodes`](#structfp_1_1Nodes_1ab29b1bbd7bae02bdda2a0a94581235bb)`() = default` <a id="structfp_1_1Nodes_1ab29b1bbd7bae02bdda2a0a94581235bb"></a>
 
-#### `public inline  `[`Nodes`](#structfp_1_1Nodes_1a3deb88f892d9a3ee1c9ba1886ba1c719)`(std::vector< `[`Node`](#structfp_1_1Node)`< Real, Index >> data_inp,Real verlet_radius_inp)` <a id="structfp_1_1Nodes_1a3deb88f892d9a3ee1c9ba1886ba1c719"></a>
+#### `public inline  explicit `[`Nodes`](#structfp_1_1Nodes_1ac9b3f836a462f04a32ca521d474a2f2a)`(std::vector< `[`Node`](#structfp_1_1Node)`< Real, Index >> data_inp)` <a id="structfp_1_1Nodes_1ac9b3f836a462f04a32ca521d474a2f2a"></a>
 
-#### `public inline  explicit `[`Nodes`](#structfp_1_1Nodes_1abfa3c69f2692b6abaef71edba96a4c9a)`(Json const & node_dict,Real verlet_radius_inp)` <a id="structfp_1_1Nodes_1abfa3c69f2692b6abaef71edba96a4c9a"></a>
-
-#### `public inline void `[`make_verlet_list`](#structfp_1_1Nodes_1adada47a638623a908229cbd810fbf715)`()` <a id="structfp_1_1Nodes_1adada47a638623a908229cbd810fbf715"></a>
+#### `public inline  explicit `[`Nodes`](#structfp_1_1Nodes_1aeab72aa27fd66417ac8d5d0c9d000be6)`(Json const & node_dict)` <a id="structfp_1_1Nodes_1aeab72aa27fd66417ac8d5d0c9d000be6"></a>
 
 #### `public inline std::vector< `[`Node`](#structfp_1_1Node)`< Real, Index > >::iterator `[`begin`](#structfp_1_1Nodes_1a03cd2b7ca85a7b12e82416a371371a68)`()` <a id="structfp_1_1Nodes_1a03cd2b7ca85a7b12e82416a371371a68"></a>
 
@@ -444,23 +492,21 @@ The API stability of the functions in the implementation namespace is not guaran
 
  Members                        | Descriptions                                
 --------------------------------|---------------------------------------------
-`enum `[`TriangleRegion`](#namespacefp_1_1implementation_1a05863b0b8f9c53511249d3ae5b286f4c)            | 
-`public template<>`  <br/>`requires std::is_integral_v< Index > std::string `[`hash_node`](#namespacefp_1_1implementation_1aced7b410ceb7f8538fccac2d8fd2d9e3)`(Index i)`            | 
-`public template<>`  <br/>`requires std::is_integral_v< Index > std::string `[`hash_node`](#namespacefp_1_1implementation_1af2c32c7cd5339fd175662556cc1c88e8)`(Index i,Index j,Index n)`            | 
-`public template<>`  <br/>`requires std::is_integral_v< Index > std::string `[`hash_node`](#namespacefp_1_1implementation_1aa2d9aabcebebcbe09c423f124e324e74)`(Index c0,Index c1,Index c2,Index i,Index j)`            | 
-`public template<>`  <br/>[`vec3`](#classfp_1_1vec3)`< Real > `[`r_S1`](#namespacefp_1_1implementation_1acda838ddebeb4a2c5cdeb4b5d8b7fff3)`(Real R,Real t,Real f)`            | 
-`public template<>`  <br/>`std::unordered_map< std::string, `[`SimpleNodeData`](#structfp_1_1implementation_1_1SimpleNodeData)`< Real, Index > > `[`make_corner_nodes`](#namespacefp_1_1implementation_1a0f399177ff3d0b9506f434cfe5676117)`()`            | 
-`public template<>`  <br/>`TriangleRegion `[`get_region`](#namespacefp_1_1implementation_1a42049d484c546d2f2cfbae93b0c53ca9)`(Index i,Index j,Index sizeMinOne)`            | 
-`public template<>`  <br/>`std::string `[`hash_any`](#namespacefp_1_1implementation_1adc32fb695418538bafe0700f8d5ec61f)`(Index c0,Index c1,Index c2,Index i,Index j,Index maxIdx)`            | 
-`public template<>`  <br/>`std::vector< std::string > `[`neighbour_hash_vec`](#namespacefp_1_1implementation_1ada625aea86e1246c0c06be8210333258)`(Index c0,Index c1,Index c2,Index i,Index j,Index maxIdx)`            | 
-`public template<>`  <br/>[`vec3`](#classfp_1_1vec3)`< Real > `[`get_pos`](#namespacefp_1_1implementation_1addf2856ada35da5843bbf79d8d0490d9)`(`[`vec3`](#classfp_1_1vec3)`< Real >const & p0,`[`vec3`](#classfp_1_1vec3)`< Real >const & p1,`[`vec3`](#classfp_1_1vec3)`< Real >const & p2,Index i,Index j,Index maxIdx)`            | 
-`public template<>`  <br/>`std::tuple< Index, Index, Index > `[`get_sorted_face_nodes`](#namespacefp_1_1implementation_1a403cf9d34b4be441c2af98e1eabcaaaa)`(std::array< int, 3 > face)`            | 
-`public template<>`  <br/>`void `[`make_face_nodes`](#namespacefp_1_1implementation_1a73d7bf575429a2f9499811a43588c3d3)`(std::unordered_map< std::string, `[`SimpleNodeData`](#structfp_1_1implementation_1_1SimpleNodeData)`< Real, Index >> & node_cache,Index nIter)`            | 
+`class `[`fp::implementation::IcosahedronSubTriangulation`](#classfp_1_1implementation_1_1IcosahedronSubTriangulation) | 
+`class `[`fp::implementation::PlanarTriangulation`](#classfp_1_1implementation_1_1PlanarTriangulation) | 
 `struct `[`fp::implementation::SimpleNodeData`](#structfp_1_1implementation_1_1SimpleNodeData) | 
+
+# class `fp::implementation::IcosahedronSubTriangulation` <a id="classfp_1_1implementation_1_1IcosahedronSubTriangulation"></a>
+
+## Summary
+
+ Members                        | Descriptions                                
+--------------------------------|---------------------------------------------
+`enum `[`TriangleRegion`](#classfp_1_1implementation_1_1IcosahedronSubTriangulation_1aec27571e107f281ef38870f8db6380ac) | 
 
 ## Members
 
-#### `enum `[`TriangleRegion`](#namespacefp_1_1implementation_1a05863b0b8f9c53511249d3ae5b286f4c) <a id="namespacefp_1_1implementation_1a05863b0b8f9c53511249d3ae5b286f4c"></a>
+#### `enum `[`TriangleRegion`](#classfp_1_1implementation_1_1IcosahedronSubTriangulation_1aec27571e107f281ef38870f8db6380ac) <a id="classfp_1_1implementation_1_1IcosahedronSubTriangulation_1aec27571e107f281ef38870f8db6380ac"></a>
 
  Values                         | Descriptions                                
 --------------------------------|---------------------------------------------
@@ -472,27 +518,83 @@ BOTTOM_EDGE            |
 DIAGONAL_EDGE            | 
 BULK            | 
 
-#### `public template<>`  <br/>`requires std::is_integral_v< Index > std::string `[`hash_node`](#namespacefp_1_1implementation_1aced7b410ceb7f8538fccac2d8fd2d9e3)`(Index i)` <a id="namespacefp_1_1implementation_1aced7b410ceb7f8538fccac2d8fd2d9e3"></a>
+# class `fp::implementation::PlanarTriangulation` <a id="classfp_1_1implementation_1_1PlanarTriangulation"></a>
 
-#### `public template<>`  <br/>`requires std::is_integral_v< Index > std::string `[`hash_node`](#namespacefp_1_1implementation_1af2c32c7cd5339fd175662556cc1c88e8)`(Index i,Index j,Index n)` <a id="namespacefp_1_1implementation_1af2c32c7cd5339fd175662556cc1c88e8"></a>
+## Summary
 
-#### `public template<>`  <br/>`requires std::is_integral_v< Index > std::string `[`hash_node`](#namespacefp_1_1implementation_1aa2d9aabcebebcbe09c423f124e324e74)`(Index c0,Index c1,Index c2,Index i,Index j)` <a id="namespacefp_1_1implementation_1aa2d9aabcebebcbe09c423f124e324e74"></a>
+ Members                        | Descriptions                                
+--------------------------------|---------------------------------------------
+`public std::vector< std::vector< Index > > `[`nn_ids`](#classfp_1_1implementation_1_1PlanarTriangulation_1ae110bebb2fe410b09283148cc646a16f) | 
+`public std::vector< bool > `[`is_bulk`](#classfp_1_1implementation_1_1PlanarTriangulation_1a87c1bb5e3859339128aca05356885a9d) | 
+`public inline Index `[`ij_to_id`](#classfp_1_1implementation_1_1PlanarTriangulation_1a4d016eed51e5f5c94574be0487d3e73d)`(Index i,Index j)` | 
+`public inline Index `[`id_to_i`](#classfp_1_1implementation_1_1PlanarTriangulation_1a867781f34ed2761b60f527b277b2903d)`(Index id)` | 
+`public inline Index `[`id_to_j`](#classfp_1_1implementation_1_1PlanarTriangulation_1a2d38503ffb0dbbd7c873e716c81e962d)`(Index id)` | 
+`public inline Index `[`TL`](#classfp_1_1implementation_1_1PlanarTriangulation_1aab05fb54ef914c9be0eb9422a7700c7f)`(Index id)` | 
+`public inline Index `[`T`](#classfp_1_1implementation_1_1PlanarTriangulation_1a5eefc854b4e1531b1ef1ea44f6b4f2e7)`(Index id)` | 
+`public inline Index `[`TR`](#classfp_1_1implementation_1_1PlanarTriangulation_1ab7c526ff6f814769a010dd37d5c52582)`(Index id)` | 
+`public inline Index `[`L`](#classfp_1_1implementation_1_1PlanarTriangulation_1ad7a6dd490ed00f604836df08e7ec2625)`(Index id)` | 
+`public inline Index `[`R`](#classfp_1_1implementation_1_1PlanarTriangulation_1adf2f574e5e8025fe7c8d0ac862a858b1)`(Index id)` | 
+`public inline Index `[`BL`](#classfp_1_1implementation_1_1PlanarTriangulation_1a66e10ddad7569b7a6079b9e1233f42ff)`(Index id)` | 
+`public inline Index `[`B`](#classfp_1_1implementation_1_1PlanarTriangulation_1ab6f662dba924c83f0a611a2dcbb355c9)`(Index id)` | 
+`public inline Index `[`BR`](#classfp_1_1implementation_1_1PlanarTriangulation_1aac6e25cd17db81d6bdec2414bdbab924)`(Index id)` | 
+`public inline std::vector< Index > `[`bulk_odd_j_neighbor_ids`](#classfp_1_1implementation_1_1PlanarTriangulation_1a643e4914c43c721c5202ec98a6b110d5)`(Index id)` | 
+`public inline std::vector< Index > `[`bulk_even_j_neighbor_ids`](#classfp_1_1implementation_1_1PlanarTriangulation_1a113f5940b6d4caa41744df7675105240)`(Index id)` | 
+`public inline std::vector< Index > `[`top_boundary_odd_j_neighbor_ids`](#classfp_1_1implementation_1_1PlanarTriangulation_1a2bb0d483132c0589712332fd041e4d83)`(Index id)` | 
+`public inline std::vector< Index > `[`top_boundary_even_j_neighbor_ids`](#classfp_1_1implementation_1_1PlanarTriangulation_1ae9631cd03d34381a92033a4fd6c446f0)`(Index id)` | 
+`public inline std::vector< Index > `[`bottom_boundary_odd_j_neighbor_ids`](#classfp_1_1implementation_1_1PlanarTriangulation_1a1b3289931d0b19075cc6e947069fbd17)`(Index id)` | 
+`public inline std::vector< Index > `[`bottom_boundary_even_j_neighbor_ids`](#classfp_1_1implementation_1_1PlanarTriangulation_1ae03cafec8deb8d5d12556b35a30f69ee)`(Index id)` | 
+`public inline std::vector< Index > `[`left_boundary_neighbor_ids`](#classfp_1_1implementation_1_1PlanarTriangulation_1a83c8a46cbdd7984831138467c68c8fb5)`(Index id)` | 
+`public inline std::vector< Index > `[`right_boundary_odd_j_neighbor_ids`](#classfp_1_1implementation_1_1PlanarTriangulation_1a1c71389e3719ec6d5ccd3896196ba9b7)`(Index id)` | 
+`public inline std::vector< Index > `[`right_boundary_even_j_neighbor_ids`](#classfp_1_1implementation_1_1PlanarTriangulation_1a4857fb598474bda4d187b005046a10a9)`(Index id)` | 
+`public inline  `[`PlanarTriangulation`](#classfp_1_1implementation_1_1PlanarTriangulation_1ac3de0d8c33a0d7b73e43292fd6678011)`(Index n_length_inp,Index n_width)` | 
 
-#### `public template<>`  <br/>[`vec3`](#classfp_1_1vec3)`< Real > `[`r_S1`](#namespacefp_1_1implementation_1acda838ddebeb4a2c5cdeb4b5d8b7fff3)`(Real R,Real t,Real f)` <a id="namespacefp_1_1implementation_1acda838ddebeb4a2c5cdeb4b5d8b7fff3"></a>
+## Members
 
-#### `public template<>`  <br/>`std::unordered_map< std::string, `[`SimpleNodeData`](#structfp_1_1implementation_1_1SimpleNodeData)`< Real, Index > > `[`make_corner_nodes`](#namespacefp_1_1implementation_1a0f399177ff3d0b9506f434cfe5676117)`()` <a id="namespacefp_1_1implementation_1a0f399177ff3d0b9506f434cfe5676117"></a>
+#### `public std::vector< std::vector< Index > > `[`nn_ids`](#classfp_1_1implementation_1_1PlanarTriangulation_1ae110bebb2fe410b09283148cc646a16f) <a id="classfp_1_1implementation_1_1PlanarTriangulation_1ae110bebb2fe410b09283148cc646a16f"></a>
 
-#### `public template<>`  <br/>`TriangleRegion `[`get_region`](#namespacefp_1_1implementation_1a42049d484c546d2f2cfbae93b0c53ca9)`(Index i,Index j,Index sizeMinOne)` <a id="namespacefp_1_1implementation_1a42049d484c546d2f2cfbae93b0c53ca9"></a>
+#### `public std::vector< bool > `[`is_bulk`](#classfp_1_1implementation_1_1PlanarTriangulation_1a87c1bb5e3859339128aca05356885a9d) <a id="classfp_1_1implementation_1_1PlanarTriangulation_1a87c1bb5e3859339128aca05356885a9d"></a>
 
-#### `public template<>`  <br/>`std::string `[`hash_any`](#namespacefp_1_1implementation_1adc32fb695418538bafe0700f8d5ec61f)`(Index c0,Index c1,Index c2,Index i,Index j,Index maxIdx)` <a id="namespacefp_1_1implementation_1adc32fb695418538bafe0700f8d5ec61f"></a>
+#### `public inline Index `[`ij_to_id`](#classfp_1_1implementation_1_1PlanarTriangulation_1a4d016eed51e5f5c94574be0487d3e73d)`(Index i,Index j)` <a id="classfp_1_1implementation_1_1PlanarTriangulation_1a4d016eed51e5f5c94574be0487d3e73d"></a>
 
-#### `public template<>`  <br/>`std::vector< std::string > `[`neighbour_hash_vec`](#namespacefp_1_1implementation_1ada625aea86e1246c0c06be8210333258)`(Index c0,Index c1,Index c2,Index i,Index j,Index maxIdx)` <a id="namespacefp_1_1implementation_1ada625aea86e1246c0c06be8210333258"></a>
+#### `public inline Index `[`id_to_i`](#classfp_1_1implementation_1_1PlanarTriangulation_1a867781f34ed2761b60f527b277b2903d)`(Index id)` <a id="classfp_1_1implementation_1_1PlanarTriangulation_1a867781f34ed2761b60f527b277b2903d"></a>
 
-#### `public template<>`  <br/>[`vec3`](#classfp_1_1vec3)`< Real > `[`get_pos`](#namespacefp_1_1implementation_1addf2856ada35da5843bbf79d8d0490d9)`(`[`vec3`](#classfp_1_1vec3)`< Real >const & p0,`[`vec3`](#classfp_1_1vec3)`< Real >const & p1,`[`vec3`](#classfp_1_1vec3)`< Real >const & p2,Index i,Index j,Index maxIdx)` <a id="namespacefp_1_1implementation_1addf2856ada35da5843bbf79d8d0490d9"></a>
+#### `public inline Index `[`id_to_j`](#classfp_1_1implementation_1_1PlanarTriangulation_1a2d38503ffb0dbbd7c873e716c81e962d)`(Index id)` <a id="classfp_1_1implementation_1_1PlanarTriangulation_1a2d38503ffb0dbbd7c873e716c81e962d"></a>
 
-#### `public template<>`  <br/>`std::tuple< Index, Index, Index > `[`get_sorted_face_nodes`](#namespacefp_1_1implementation_1a403cf9d34b4be441c2af98e1eabcaaaa)`(std::array< int, 3 > face)` <a id="namespacefp_1_1implementation_1a403cf9d34b4be441c2af98e1eabcaaaa"></a>
+#### `public inline Index `[`TL`](#classfp_1_1implementation_1_1PlanarTriangulation_1aab05fb54ef914c9be0eb9422a7700c7f)`(Index id)` <a id="classfp_1_1implementation_1_1PlanarTriangulation_1aab05fb54ef914c9be0eb9422a7700c7f"></a>
 
-#### `public template<>`  <br/>`void `[`make_face_nodes`](#namespacefp_1_1implementation_1a73d7bf575429a2f9499811a43588c3d3)`(std::unordered_map< std::string, `[`SimpleNodeData`](#structfp_1_1implementation_1_1SimpleNodeData)`< Real, Index >> & node_cache,Index nIter)` <a id="namespacefp_1_1implementation_1a73d7bf575429a2f9499811a43588c3d3"></a>
+#### `public inline Index `[`T`](#classfp_1_1implementation_1_1PlanarTriangulation_1a5eefc854b4e1531b1ef1ea44f6b4f2e7)`(Index id)` <a id="classfp_1_1implementation_1_1PlanarTriangulation_1a5eefc854b4e1531b1ef1ea44f6b4f2e7"></a>
+
+#### `public inline Index `[`TR`](#classfp_1_1implementation_1_1PlanarTriangulation_1ab7c526ff6f814769a010dd37d5c52582)`(Index id)` <a id="classfp_1_1implementation_1_1PlanarTriangulation_1ab7c526ff6f814769a010dd37d5c52582"></a>
+
+#### `public inline Index `[`L`](#classfp_1_1implementation_1_1PlanarTriangulation_1ad7a6dd490ed00f604836df08e7ec2625)`(Index id)` <a id="classfp_1_1implementation_1_1PlanarTriangulation_1ad7a6dd490ed00f604836df08e7ec2625"></a>
+
+#### `public inline Index `[`R`](#classfp_1_1implementation_1_1PlanarTriangulation_1adf2f574e5e8025fe7c8d0ac862a858b1)`(Index id)` <a id="classfp_1_1implementation_1_1PlanarTriangulation_1adf2f574e5e8025fe7c8d0ac862a858b1"></a>
+
+#### `public inline Index `[`BL`](#classfp_1_1implementation_1_1PlanarTriangulation_1a66e10ddad7569b7a6079b9e1233f42ff)`(Index id)` <a id="classfp_1_1implementation_1_1PlanarTriangulation_1a66e10ddad7569b7a6079b9e1233f42ff"></a>
+
+#### `public inline Index `[`B`](#classfp_1_1implementation_1_1PlanarTriangulation_1ab6f662dba924c83f0a611a2dcbb355c9)`(Index id)` <a id="classfp_1_1implementation_1_1PlanarTriangulation_1ab6f662dba924c83f0a611a2dcbb355c9"></a>
+
+#### `public inline Index `[`BR`](#classfp_1_1implementation_1_1PlanarTriangulation_1aac6e25cd17db81d6bdec2414bdbab924)`(Index id)` <a id="classfp_1_1implementation_1_1PlanarTriangulation_1aac6e25cd17db81d6bdec2414bdbab924"></a>
+
+#### `public inline std::vector< Index > `[`bulk_odd_j_neighbor_ids`](#classfp_1_1implementation_1_1PlanarTriangulation_1a643e4914c43c721c5202ec98a6b110d5)`(Index id)` <a id="classfp_1_1implementation_1_1PlanarTriangulation_1a643e4914c43c721c5202ec98a6b110d5"></a>
+
+#### `public inline std::vector< Index > `[`bulk_even_j_neighbor_ids`](#classfp_1_1implementation_1_1PlanarTriangulation_1a113f5940b6d4caa41744df7675105240)`(Index id)` <a id="classfp_1_1implementation_1_1PlanarTriangulation_1a113f5940b6d4caa41744df7675105240"></a>
+
+#### `public inline std::vector< Index > `[`top_boundary_odd_j_neighbor_ids`](#classfp_1_1implementation_1_1PlanarTriangulation_1a2bb0d483132c0589712332fd041e4d83)`(Index id)` <a id="classfp_1_1implementation_1_1PlanarTriangulation_1a2bb0d483132c0589712332fd041e4d83"></a>
+
+#### `public inline std::vector< Index > `[`top_boundary_even_j_neighbor_ids`](#classfp_1_1implementation_1_1PlanarTriangulation_1ae9631cd03d34381a92033a4fd6c446f0)`(Index id)` <a id="classfp_1_1implementation_1_1PlanarTriangulation_1ae9631cd03d34381a92033a4fd6c446f0"></a>
+
+#### `public inline std::vector< Index > `[`bottom_boundary_odd_j_neighbor_ids`](#classfp_1_1implementation_1_1PlanarTriangulation_1a1b3289931d0b19075cc6e947069fbd17)`(Index id)` <a id="classfp_1_1implementation_1_1PlanarTriangulation_1a1b3289931d0b19075cc6e947069fbd17"></a>
+
+#### `public inline std::vector< Index > `[`bottom_boundary_even_j_neighbor_ids`](#classfp_1_1implementation_1_1PlanarTriangulation_1ae03cafec8deb8d5d12556b35a30f69ee)`(Index id)` <a id="classfp_1_1implementation_1_1PlanarTriangulation_1ae03cafec8deb8d5d12556b35a30f69ee"></a>
+
+#### `public inline std::vector< Index > `[`left_boundary_neighbor_ids`](#classfp_1_1implementation_1_1PlanarTriangulation_1a83c8a46cbdd7984831138467c68c8fb5)`(Index id)` <a id="classfp_1_1implementation_1_1PlanarTriangulation_1a83c8a46cbdd7984831138467c68c8fb5"></a>
+
+#### `public inline std::vector< Index > `[`right_boundary_odd_j_neighbor_ids`](#classfp_1_1implementation_1_1PlanarTriangulation_1a1c71389e3719ec6d5ccd3896196ba9b7)`(Index id)` <a id="classfp_1_1implementation_1_1PlanarTriangulation_1a1c71389e3719ec6d5ccd3896196ba9b7"></a>
+
+#### `public inline std::vector< Index > `[`right_boundary_even_j_neighbor_ids`](#classfp_1_1implementation_1_1PlanarTriangulation_1a4857fb598474bda4d187b005046a10a9)`(Index id)` <a id="classfp_1_1implementation_1_1PlanarTriangulation_1a4857fb598474bda4d187b005046a10a9"></a>
+
+#### `public inline  `[`PlanarTriangulation`](#classfp_1_1implementation_1_1PlanarTriangulation_1ac3de0d8c33a0d7b73e43292fd6678011)`(Index n_length_inp,Index n_width)` <a id="classfp_1_1implementation_1_1PlanarTriangulation_1ac3de0d8c33a0d7b73e43292fd6678011"></a>
 
 # struct `fp::implementation::SimpleNodeData` <a id="structfp_1_1implementation_1_1SimpleNodeData"></a>
 
