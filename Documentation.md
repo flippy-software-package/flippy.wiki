@@ -48,25 +48,49 @@ PLANAR_TRIANGULATION            |
  Members                        | Descriptions                                
 --------------------------------|---------------------------------------------
 `public  `[`MonteCarloUpdater`](#classfp_1_1MonteCarloUpdater_1a833e080821dc82cdd6f094ce8ad21fbb)`() = default` | 
-`public inline  `[`MonteCarloUpdater`](#classfp_1_1MonteCarloUpdater_1a8aedcdec250fbc0da3e0c21c939c8236)`(`[`fp::Triangulation`](#classfp_1_1Triangulation)`< Real, Index, triangulation_type > & triangulation_inp,EnergyFunctionParameters const & prms_inp,std::function< Real(`[`fp::Node](#structfp_1_1Node)< Real, Index > const &, [fp::Triangulation`](#classfp_1_1Triangulation)< Real, Index, triangulation_type > const &, EnergyFunctionParameters const &)`> energy_function_inp,RandomNumberEngine & rng_inp,Real min_bond_length_square_inp,Real max_bond_length_square_inp)` | 
+`public inline  `[`MonteCarloUpdater`](#classfp_1_1MonteCarloUpdater_1ac3e7246b13537a6c2df34e5334289c80)`(`[`fp::Triangulation`](#classfp_1_1Triangulation)`< Real, Index, triangulation_type > & triangulation_inp,EnergyFunctionParameters const & prms_inp,std::function< Real(`[`fp::Node](#structfp_1_1Node)< Real, Index > const &, [fp::Triangulation`](#classfp_1_1Triangulation)< Real, Index, triangulation_type > const &, EnergyFunctionParameters const &)`> energy_function_inp,RandomNumberEngine & rng_inp,Real min_bond_length,Real max_bond_length)` | 
 `public inline bool `[`move_needs_undoing`](#classfp_1_1MonteCarloUpdater_1a7e172728bb0764e21ba1e44aa76cce83)`()` | 
-`public inline bool `[`new_next_neighbour_distances_are_smaller_than_max_length`](#classfp_1_1MonteCarloUpdater_1aa6452e1bc3b213de45a9016035eb4c8b)`(`[`fp::Node`](#structfp_1_1Node)`< Real, Index > const & node,`[`fp::vec3`](#classfp_1_1vec3)`< Real > const & displacement)` | 
+`public inline bool `[`new_neighbour_distances_are_between_min_and_max_length`](#classfp_1_1MonteCarloUpdater_1ada3c8ad8d719671d9dedecd3ec9bbd2b)`(`[`fp::Node`](#structfp_1_1Node)`< Real, Index > const & node,`[`fp::vec3`](#classfp_1_1vec3)`< Real > const & displacement)` | 
+`public inline bool `[`new_next_neighbour_distances_are_between_min_and_max_length`](#classfp_1_1MonteCarloUpdater_1ad985050d8f094aa3d577df33eac9242d)`(`[`fp::Node`](#structfp_1_1Node)`< Real, Index > const & node,`[`fp::vec3`](#classfp_1_1vec3)`< Real > const & displacement)` | 
+`public inline bool `[`new_verlet_neighbour_distances_are_between_min_and_max_length`](#classfp_1_1MonteCarloUpdater_1a6a064bcdc7395374ab73913e364f1f81)`(`[`fp::Node`](#structfp_1_1Node)`< Real, Index > const & node,`[`fp::vec3`](#classfp_1_1vec3)`< Real > const & displacement)` | 
 `public inline void `[`move_MC_updater`](#classfp_1_1MonteCarloUpdater_1ac3e40c3b93bf2bf6f2b08291357503be)`(`[`fp::Node`](#structfp_1_1Node)`< Real, Index > const & node,`[`fp::vec3`](#classfp_1_1vec3)`< Real > const & displacement)` | 
 `public inline void `[`flip_MC_updater`](#classfp_1_1MonteCarloUpdater_1a8de725c1ae28fd44d096ffb82467b598)`(`[`fp::Node`](#structfp_1_1Node)`< Real, Index > const & node)` | 
+`public inline Index `[`move_attempt_count`](#classfp_1_1MonteCarloUpdater_1ac6ed75a8f448e475a35c7c5f0c8fdc1b)`()` | 
+`public inline Index `[`bond_length_move_rejection_count`](#classfp_1_1MonteCarloUpdater_1a3cecbe0203b4245adc1dc7ee90ac9571)`()` | 
+`public inline Index `[`move_back_count`](#classfp_1_1MonteCarloUpdater_1a8c740c9f97dccb950f0de24e246525e8)`()` | 
+`public inline Index `[`flip_attempt_count`](#classfp_1_1MonteCarloUpdater_1adb55fcc1504563d0fd74ad2b922e8bd5)`()` | 
+`public inline Index `[`bond_length_flip_rejection_count`](#classfp_1_1MonteCarloUpdater_1a8faad5cdfce5f79c2f0c2709ad45f153)`()` | 
+`public inline Index `[`flip_back_count`](#classfp_1_1MonteCarloUpdater_1aeed79be3dde4d554fc4c34d99f109581)`()` | 
 
 ## Members
 
 #### `public  `[`MonteCarloUpdater`](#classfp_1_1MonteCarloUpdater_1a833e080821dc82cdd6f094ce8ad21fbb)`() = default` <a id="classfp_1_1MonteCarloUpdater_1a833e080821dc82cdd6f094ce8ad21fbb"></a>
 
-#### `public inline  `[`MonteCarloUpdater`](#classfp_1_1MonteCarloUpdater_1a8aedcdec250fbc0da3e0c21c939c8236)`(`[`fp::Triangulation`](#classfp_1_1Triangulation)`< Real, Index, triangulation_type > & triangulation_inp,EnergyFunctionParameters const & prms_inp,std::function< Real(`[`fp::Node](#structfp_1_1Node)< Real, Index > const &, [fp::Triangulation`](#classfp_1_1Triangulation)< Real, Index, triangulation_type > const &, EnergyFunctionParameters const &)`> energy_function_inp,RandomNumberEngine & rng_inp,Real min_bond_length_square_inp,Real max_bond_length_square_inp)` <a id="classfp_1_1MonteCarloUpdater_1a8aedcdec250fbc0da3e0c21c939c8236"></a>
+#### `public inline  `[`MonteCarloUpdater`](#classfp_1_1MonteCarloUpdater_1ac3e7246b13537a6c2df34e5334289c80)`(`[`fp::Triangulation`](#classfp_1_1Triangulation)`< Real, Index, triangulation_type > & triangulation_inp,EnergyFunctionParameters const & prms_inp,std::function< Real(`[`fp::Node](#structfp_1_1Node)< Real, Index > const &, [fp::Triangulation`](#classfp_1_1Triangulation)< Real, Index, triangulation_type > const &, EnergyFunctionParameters const &)`> energy_function_inp,RandomNumberEngine & rng_inp,Real min_bond_length,Real max_bond_length)` <a id="classfp_1_1MonteCarloUpdater_1ac3e7246b13537a6c2df34e5334289c80"></a>
 
 #### `public inline bool `[`move_needs_undoing`](#classfp_1_1MonteCarloUpdater_1a7e172728bb0764e21ba1e44aa76cce83)`()` <a id="classfp_1_1MonteCarloUpdater_1a7e172728bb0764e21ba1e44aa76cce83"></a>
 
-#### `public inline bool `[`new_next_neighbour_distances_are_smaller_than_max_length`](#classfp_1_1MonteCarloUpdater_1aa6452e1bc3b213de45a9016035eb4c8b)`(`[`fp::Node`](#structfp_1_1Node)`< Real, Index > const & node,`[`fp::vec3`](#classfp_1_1vec3)`< Real > const & displacement)` <a id="classfp_1_1MonteCarloUpdater_1aa6452e1bc3b213de45a9016035eb4c8b"></a>
+#### `public inline bool `[`new_neighbour_distances_are_between_min_and_max_length`](#classfp_1_1MonteCarloUpdater_1ada3c8ad8d719671d9dedecd3ec9bbd2b)`(`[`fp::Node`](#structfp_1_1Node)`< Real, Index > const & node,`[`fp::vec3`](#classfp_1_1vec3)`< Real > const & displacement)` <a id="classfp_1_1MonteCarloUpdater_1ada3c8ad8d719671d9dedecd3ec9bbd2b"></a>
+
+#### `public inline bool `[`new_next_neighbour_distances_are_between_min_and_max_length`](#classfp_1_1MonteCarloUpdater_1ad985050d8f094aa3d577df33eac9242d)`(`[`fp::Node`](#structfp_1_1Node)`< Real, Index > const & node,`[`fp::vec3`](#classfp_1_1vec3)`< Real > const & displacement)` <a id="classfp_1_1MonteCarloUpdater_1ad985050d8f094aa3d577df33eac9242d"></a>
+
+#### `public inline bool `[`new_verlet_neighbour_distances_are_between_min_and_max_length`](#classfp_1_1MonteCarloUpdater_1a6a064bcdc7395374ab73913e364f1f81)`(`[`fp::Node`](#structfp_1_1Node)`< Real, Index > const & node,`[`fp::vec3`](#classfp_1_1vec3)`< Real > const & displacement)` <a id="classfp_1_1MonteCarloUpdater_1a6a064bcdc7395374ab73913e364f1f81"></a>
 
 #### `public inline void `[`move_MC_updater`](#classfp_1_1MonteCarloUpdater_1ac3e40c3b93bf2bf6f2b08291357503be)`(`[`fp::Node`](#structfp_1_1Node)`< Real, Index > const & node,`[`fp::vec3`](#classfp_1_1vec3)`< Real > const & displacement)` <a id="classfp_1_1MonteCarloUpdater_1ac3e40c3b93bf2bf6f2b08291357503be"></a>
 
 #### `public inline void `[`flip_MC_updater`](#classfp_1_1MonteCarloUpdater_1a8de725c1ae28fd44d096ffb82467b598)`(`[`fp::Node`](#structfp_1_1Node)`< Real, Index > const & node)` <a id="classfp_1_1MonteCarloUpdater_1a8de725c1ae28fd44d096ffb82467b598"></a>
+
+#### `public inline Index `[`move_attempt_count`](#classfp_1_1MonteCarloUpdater_1ac6ed75a8f448e475a35c7c5f0c8fdc1b)`()` <a id="classfp_1_1MonteCarloUpdater_1ac6ed75a8f448e475a35c7c5f0c8fdc1b"></a>
+
+#### `public inline Index `[`bond_length_move_rejection_count`](#classfp_1_1MonteCarloUpdater_1a3cecbe0203b4245adc1dc7ee90ac9571)`()` <a id="classfp_1_1MonteCarloUpdater_1a3cecbe0203b4245adc1dc7ee90ac9571"></a>
+
+#### `public inline Index `[`move_back_count`](#classfp_1_1MonteCarloUpdater_1a8c740c9f97dccb950f0de24e246525e8)`()` <a id="classfp_1_1MonteCarloUpdater_1a8c740c9f97dccb950f0de24e246525e8"></a>
+
+#### `public inline Index `[`flip_attempt_count`](#classfp_1_1MonteCarloUpdater_1adb55fcc1504563d0fd74ad2b922e8bd5)`()` <a id="classfp_1_1MonteCarloUpdater_1adb55fcc1504563d0fd74ad2b922e8bd5"></a>
+
+#### `public inline Index `[`bond_length_flip_rejection_count`](#classfp_1_1MonteCarloUpdater_1a8faad5cdfce5f79c2f0c2709ad45f153)`()` <a id="classfp_1_1MonteCarloUpdater_1a8faad5cdfce5f79c2f0c2709ad45f153"></a>
+
+#### `public inline Index `[`flip_back_count`](#classfp_1_1MonteCarloUpdater_1aeed79be3dde4d554fc4c34d99f109581)`()` <a id="classfp_1_1MonteCarloUpdater_1aeed79be3dde4d554fc4c34d99f109581"></a>
 
 # class `fp::Triangulation` <a id="classfp_1_1Triangulation"></a>
 
