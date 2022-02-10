@@ -14,7 +14,9 @@ All class methods in flippy use similar prefix based nomenclature
 prefix   |description
 --------- | ---------
 calculate_   |Indicates that a calculation will happen when the method is called, which might be expensive.
-[action]_   |[action]_ could be move_ or flip_ or anyIndicates that a calculation will happen when the method is called, which might be expensive.
+[action]_   |[action]_ could be move_ or flip_ or any other descriptor. This prefixes indicate a state change and are usually expensive.
+[no prefix]   |usually signifies functions that return a constant reference to a private member (some people use get_ prefix for this).
+Example: In the triangulation class `mass_center()` returns a const reference to the private member `mass_center.`
 
 ## Summary
 
@@ -84,7 +86,6 @@ BIBLIOGRAPHY:
 `public inline  explicit `[`Triangulation`](#classfp_1_1Triangulation_1ab21e803940915dca4750bb5bd86cd659)`(Json const & nodes_input,Real verlet_radius_inp)` | 
 `public inline  `[`Triangulation`](#classfp_1_1Triangulation_1a758e5f3e3f31aeef799219932b639ded)`(Index n_nodes_iter,Real R_initial_input,Real verlet_radius_inp)` | 
 `public inline  `[`Triangulation`](#classfp_1_1Triangulation_1a411d76190690d29b6f7040e8367b95ec)`(Index n_length,Index n_width,Real length,Real width,Real verlet_radius_inp)` | 
-`public inline void `[`initiate_advanced_geometry`](#classfp_1_1Triangulation_1a24688a2efb5fbaefabd366b70bc2d818)`()` | 
 `public inline void `[`set_verlet_radius`](#classfp_1_1Triangulation_1a81049b0ca1f364f3b6a7fa498d0a5523)`(Real R)` | 
 `public inline void `[`make_verlet_list`](#classfp_1_1Triangulation_1a7a4162ec7ad98f342eeae67ee9451b02)`()` | 
 `public inline void `[`translate_all_nodes`](#classfp_1_1Triangulation_1aaef436fe4758c409b21a135b329edc17)`(`[`vec3`](#classfp_1_1vec3)`< Real > const & translation_vector)` | 
@@ -104,7 +105,7 @@ BIBLIOGRAPHY:
 `public inline const `[`Node`](#structfp_1_1Node)`< Real, Index > & `[`operator[]`](#classfp_1_1Triangulation_1a05ed6267e12ac94d05c636b185c55d9c)`(Index idx) const` | 
 `public inline const `[`vec3`](#classfp_1_1vec3)`< Real > & `[`mass_center`](#classfp_1_1Triangulation_1af12aa04314f812f23c55878017544c15)`() const` | 
 `public inline const `[`Nodes`](#structfp_1_1Nodes)`< Real, Index > & `[`nodes`](#classfp_1_1Triangulation_1abd33c999e6eb8813e85bafaf923ae9d5)`() const` | 
-`public inline Json `[`egg_data`](#classfp_1_1Triangulation_1afa7cdd3193cb421e7298e300553465e1)`() const` | 
+`public inline Json `[`make_egg_data`](#classfp_1_1Triangulation_1aca161d492a4ba155d41000e382a95555)`() const` | 
 `public inline const `[`Geometry`](#structfp_1_1Geometry)`< Real, Index > & `[`global_geometry`](#classfp_1_1Triangulation_1a656105d8a87f41ef617c2c72cddfe393)`() const` | 
 `public inline void `[`make_global_geometry`](#classfp_1_1Triangulation_1a1afce8afd92f1b88fb15ce7d9cb31edd)`()` | 
 `public inline void `[`update_boundary_node_geometry`](#classfp_1_1Triangulation_1a6ad51f097deab1674fce1800d2f2cf31)`(Index node_id)` | 
@@ -118,8 +119,6 @@ BIBLIOGRAPHY:
 #### `public inline  `[`Triangulation`](#classfp_1_1Triangulation_1a758e5f3e3f31aeef799219932b639ded)`(Index n_nodes_iter,Real R_initial_input,Real verlet_radius_inp)` <a id="classfp_1_1Triangulation_1a758e5f3e3f31aeef799219932b639ded"></a>
 
 #### `public inline  `[`Triangulation`](#classfp_1_1Triangulation_1a411d76190690d29b6f7040e8367b95ec)`(Index n_length,Index n_width,Real length,Real width,Real verlet_radius_inp)` <a id="classfp_1_1Triangulation_1a411d76190690d29b6f7040e8367b95ec"></a>
-
-#### `public inline void `[`initiate_advanced_geometry`](#classfp_1_1Triangulation_1a24688a2efb5fbaefabd366b70bc2d818)`()` <a id="classfp_1_1Triangulation_1a24688a2efb5fbaefabd366b70bc2d818"></a>
 
 #### `public inline void `[`set_verlet_radius`](#classfp_1_1Triangulation_1a81049b0ca1f364f3b6a7fa498d0a5523)`(Real R)` <a id="classfp_1_1Triangulation_1a81049b0ca1f364f3b6a7fa498d0a5523"></a>
 
@@ -159,7 +158,7 @@ BIBLIOGRAPHY:
 
 #### `public inline const `[`Nodes`](#structfp_1_1Nodes)`< Real, Index > & `[`nodes`](#classfp_1_1Triangulation_1abd33c999e6eb8813e85bafaf923ae9d5)`() const` <a id="classfp_1_1Triangulation_1abd33c999e6eb8813e85bafaf923ae9d5"></a>
 
-#### `public inline Json `[`egg_data`](#classfp_1_1Triangulation_1afa7cdd3193cb421e7298e300553465e1)`() const` <a id="classfp_1_1Triangulation_1afa7cdd3193cb421e7298e300553465e1"></a>
+#### `public inline Json `[`make_egg_data`](#classfp_1_1Triangulation_1aca161d492a4ba155d41000e382a95555)`() const` <a id="classfp_1_1Triangulation_1aca161d492a4ba155d41000e382a95555"></a>
 
 #### `public inline const `[`Geometry`](#structfp_1_1Geometry)`< Real, Index > & `[`global_geometry`](#classfp_1_1Triangulation_1a656105d8a87f41ef617c2c72cddfe393)`() const` <a id="classfp_1_1Triangulation_1a656105d8a87f41ef617c2c72cddfe393"></a>
 
