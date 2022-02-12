@@ -25,7 +25,7 @@ Example: In the triangulation class `mass_center()` returns a const reference to
 `enum `[`TriangulationType`](#namespacefp_1a6ac3c08b4c402e40a3f270818345078a)            | 
 `class `[`fp::MonteCarloUpdater`](#classfp_1_1MonteCarloUpdater) | 
 `class `[`fp::Triangulation`](#classfp_1_1Triangulation) | Implementation of [Triangulation](#classfp_1_1Triangulation) of closed two dimensional surfaces in 3D See throughout the documentation the sources are referred to by numbers which can be looked up int the bibliography.
-`class `[`fp::vec3`](#classfp_1_1vec3) | Own implementation of a 3D vector. To keep the external dependencies low, flippy implements it's own 3D vector class with basic functionality like dot product and cross product
+`class `[`fp::vec3`](#classfp_1_1vec3) | Internal implementation of a 3D vector.
 `struct `[`fp::Node`](#structfp_1_1Node) | This is a DUMB DATA STRUCTURE, meaning that it is not responsible for the coherence of the data that it contains. I.e. it will never check if the curvature is the norm of the curvature vector or if the nn_ids and nn_distances are in the correct order. However it does check the data for consistency. It will match the length of nn_ids and nn_distances. And pop and add both of them together.
 `struct `[`fp::Nodes`](#structfp_1_1Nodes) | 
 `struct `[`fp::BondFlipData`](#structfp_1_1BondFlipData) | A helper struct; keeps track of bond flips. A bond flip can be unsuccessful, e.g. if the requested two nodes that are donating an edge already have too few edges. If the flipp does happen then `common_nn_0` and `common_nn_1` record the ids of nodes that receive new common bond.
@@ -55,12 +55,14 @@ PLANAR_TRIANGULATION            |
 `public inline bool `[`new_verlet_neighbour_distances_are_between_min_and_max_length`](#classfp_1_1MonteCarloUpdater_1a6a064bcdc7395374ab73913e364f1f81)`(`[`fp::Node`](#structfp_1_1Node)`< Real, Index > const & node,`[`fp::vec3`](#classfp_1_1vec3)`< Real > const & displacement)` | 
 `public inline void `[`move_MC_updater`](#classfp_1_1MonteCarloUpdater_1ac3e40c3b93bf2bf6f2b08291357503be)`(`[`fp::Node`](#structfp_1_1Node)`< Real, Index > const & node,`[`fp::vec3`](#classfp_1_1vec3)`< Real > const & displacement)` | 
 `public inline void `[`flip_MC_updater`](#classfp_1_1MonteCarloUpdater_1a8de725c1ae28fd44d096ffb82467b598)`(`[`fp::Node`](#structfp_1_1Node)`< Real, Index > const & node)` | 
-`public inline Index `[`move_attempt_count`](#classfp_1_1MonteCarloUpdater_1ac6ed75a8f448e475a35c7c5f0c8fdc1b)`()` | 
-`public inline Index `[`bond_length_move_rejection_count`](#classfp_1_1MonteCarloUpdater_1a3cecbe0203b4245adc1dc7ee90ac9571)`()` | 
-`public inline Index `[`move_back_count`](#classfp_1_1MonteCarloUpdater_1a8c740c9f97dccb950f0de24e246525e8)`()` | 
-`public inline Index `[`flip_attempt_count`](#classfp_1_1MonteCarloUpdater_1adb55fcc1504563d0fd74ad2b922e8bd5)`()` | 
-`public inline Index `[`bond_length_flip_rejection_count`](#classfp_1_1MonteCarloUpdater_1a8faad5cdfce5f79c2f0c2709ad45f153)`()` | 
-`public inline Index `[`flip_back_count`](#classfp_1_1MonteCarloUpdater_1aeed79be3dde4d554fc4c34d99f109581)`()` | 
+`public inline void `[`reset_kBT`](#classfp_1_1MonteCarloUpdater_1a919b68a956bf4875eecab53dbc950a57)`(Real kBT)` | 
+`public inline Real `[`kBT`](#classfp_1_1MonteCarloUpdater_1a4e3b7ba1838866d8e4968a404deb5c94)`()` | 
+`public inline Index `[`move_attempt_count`](#classfp_1_1MonteCarloUpdater_1a8dbef0284ac84580ba0454bc165e0978)`() const` | 
+`public inline Index `[`bond_length_move_rejection_count`](#classfp_1_1MonteCarloUpdater_1a2893bcf50a2186148d9af1e66a437d88)`() const` | 
+`public inline Index `[`move_back_count`](#classfp_1_1MonteCarloUpdater_1a2bd9b74663a9b0ed4f52e9bb7e201b51)`() const` | 
+`public inline Index `[`flip_attempt_count`](#classfp_1_1MonteCarloUpdater_1a7fc61bf4f405ab150596c01d2a34c328)`() const` | 
+`public inline Index `[`bond_length_flip_rejection_count`](#classfp_1_1MonteCarloUpdater_1a979c92fb967dce4c76111056a82eb6ce)`() const` | 
+`public inline Index `[`flip_back_count`](#classfp_1_1MonteCarloUpdater_1a48974dff2543b6d140ec20a590276fad)`() const` | 
 
 ## Members
 
@@ -80,17 +82,21 @@ PLANAR_TRIANGULATION            |
 
 #### `public inline void `[`flip_MC_updater`](#classfp_1_1MonteCarloUpdater_1a8de725c1ae28fd44d096ffb82467b598)`(`[`fp::Node`](#structfp_1_1Node)`< Real, Index > const & node)` <a id="classfp_1_1MonteCarloUpdater_1a8de725c1ae28fd44d096ffb82467b598"></a>
 
-#### `public inline Index `[`move_attempt_count`](#classfp_1_1MonteCarloUpdater_1ac6ed75a8f448e475a35c7c5f0c8fdc1b)`()` <a id="classfp_1_1MonteCarloUpdater_1ac6ed75a8f448e475a35c7c5f0c8fdc1b"></a>
+#### `public inline void `[`reset_kBT`](#classfp_1_1MonteCarloUpdater_1a919b68a956bf4875eecab53dbc950a57)`(Real kBT)` <a id="classfp_1_1MonteCarloUpdater_1a919b68a956bf4875eecab53dbc950a57"></a>
 
-#### `public inline Index `[`bond_length_move_rejection_count`](#classfp_1_1MonteCarloUpdater_1a3cecbe0203b4245adc1dc7ee90ac9571)`()` <a id="classfp_1_1MonteCarloUpdater_1a3cecbe0203b4245adc1dc7ee90ac9571"></a>
+#### `public inline Real `[`kBT`](#classfp_1_1MonteCarloUpdater_1a4e3b7ba1838866d8e4968a404deb5c94)`()` <a id="classfp_1_1MonteCarloUpdater_1a4e3b7ba1838866d8e4968a404deb5c94"></a>
 
-#### `public inline Index `[`move_back_count`](#classfp_1_1MonteCarloUpdater_1a8c740c9f97dccb950f0de24e246525e8)`()` <a id="classfp_1_1MonteCarloUpdater_1a8c740c9f97dccb950f0de24e246525e8"></a>
+#### `public inline Index `[`move_attempt_count`](#classfp_1_1MonteCarloUpdater_1a8dbef0284ac84580ba0454bc165e0978)`() const` <a id="classfp_1_1MonteCarloUpdater_1a8dbef0284ac84580ba0454bc165e0978"></a>
 
-#### `public inline Index `[`flip_attempt_count`](#classfp_1_1MonteCarloUpdater_1adb55fcc1504563d0fd74ad2b922e8bd5)`()` <a id="classfp_1_1MonteCarloUpdater_1adb55fcc1504563d0fd74ad2b922e8bd5"></a>
+#### `public inline Index `[`bond_length_move_rejection_count`](#classfp_1_1MonteCarloUpdater_1a2893bcf50a2186148d9af1e66a437d88)`() const` <a id="classfp_1_1MonteCarloUpdater_1a2893bcf50a2186148d9af1e66a437d88"></a>
 
-#### `public inline Index `[`bond_length_flip_rejection_count`](#classfp_1_1MonteCarloUpdater_1a8faad5cdfce5f79c2f0c2709ad45f153)`()` <a id="classfp_1_1MonteCarloUpdater_1a8faad5cdfce5f79c2f0c2709ad45f153"></a>
+#### `public inline Index `[`move_back_count`](#classfp_1_1MonteCarloUpdater_1a2bd9b74663a9b0ed4f52e9bb7e201b51)`() const` <a id="classfp_1_1MonteCarloUpdater_1a2bd9b74663a9b0ed4f52e9bb7e201b51"></a>
 
-#### `public inline Index `[`flip_back_count`](#classfp_1_1MonteCarloUpdater_1aeed79be3dde4d554fc4c34d99f109581)`()` <a id="classfp_1_1MonteCarloUpdater_1aeed79be3dde4d554fc4c34d99f109581"></a>
+#### `public inline Index `[`flip_attempt_count`](#classfp_1_1MonteCarloUpdater_1a7fc61bf4f405ab150596c01d2a34c328)`() const` <a id="classfp_1_1MonteCarloUpdater_1a7fc61bf4f405ab150596c01d2a34c328"></a>
+
+#### `public inline Index `[`bond_length_flip_rejection_count`](#classfp_1_1MonteCarloUpdater_1a979c92fb967dce4c76111056a82eb6ce)`() const` <a id="classfp_1_1MonteCarloUpdater_1a979c92fb967dce4c76111056a82eb6ce"></a>
+
+#### `public inline Index `[`flip_back_count`](#classfp_1_1MonteCarloUpdater_1a48974dff2543b6d140ec20a590276fad)`() const` <a id="classfp_1_1MonteCarloUpdater_1a48974dff2543b6d140ec20a590276fad"></a>
 
 # class `fp::Triangulation` <a id="classfp_1_1Triangulation"></a>
 
@@ -113,7 +119,7 @@ BIBLIOGRAPHY:
 `public inline void `[`set_verlet_radius`](#classfp_1_1Triangulation_1a81049b0ca1f364f3b6a7fa498d0a5523)`(Real R)` | 
 `public inline void `[`make_verlet_list`](#classfp_1_1Triangulation_1a7a4162ec7ad98f342eeae67ee9451b02)`()` | 
 `public inline void `[`translate_all_nodes`](#classfp_1_1Triangulation_1aaef436fe4758c409b21a135b329edc17)`(`[`vec3`](#classfp_1_1vec3)`< Real > const & translation_vector)` | 
-`public inline `[`vec3`](#classfp_1_1vec3)`< Real > const  & `[`recalculate_mass_center`](#classfp_1_1Triangulation_1a3dd99e2b43973e8adad1e4fe36ac2d94)`()` | 
+`public inline `[`vec3`](#classfp_1_1vec3)`< Real > `[`calculate_mass_center`](#classfp_1_1Triangulation_1ad9111e235944ca8b25fa367366b42718)`() const` | 
 `public inline void `[`move_node`](#classfp_1_1Triangulation_1ad8102adbe7dab80cda3209844a939e30)`(Index node_id,`[`vec3`](#classfp_1_1vec3)`< Real > const & displacement_vector)` | 
 `public inline void `[`emplace_before`](#classfp_1_1Triangulation_1a11ee6051e9db388def8aaed68b1841d4)`(Index center_node_id,Index anchor_id,Index new_value)` | 
 `public inline `[`BondFlipData`](#structfp_1_1BondFlipData)`< Index > `[`flip_bond`](#classfp_1_1Triangulation_1aa9d83c27b15acaed240f87aff1dc632a)`(Index node_id,Index nn_id,Real min_bond_length_square,Real max_bond_length_square)` | 
@@ -127,7 +133,6 @@ BIBLIOGRAPHY:
 `public inline void `[`update_diamond_geometry`](#classfp_1_1Triangulation_1a762c6430c00d719a8ea5a4a3e89715a8)`(Index node_id,Index nn_id,Index cnn_0,Index cnn_1)` | 
 `public inline Index `[`size`](#classfp_1_1Triangulation_1a6622782e18f9333c65cfc2403d8a5bfe)`() const` | 
 `public inline const `[`Node`](#structfp_1_1Node)`< Real, Index > & `[`operator[]`](#classfp_1_1Triangulation_1a05ed6267e12ac94d05c636b185c55d9c)`(Index idx) const` | 
-`public inline const `[`vec3`](#classfp_1_1vec3)`< Real > & `[`mass_center`](#classfp_1_1Triangulation_1af12aa04314f812f23c55878017544c15)`() const` | 
 `public inline const `[`Nodes`](#structfp_1_1Nodes)`< Real, Index > & `[`nodes`](#classfp_1_1Triangulation_1abd33c999e6eb8813e85bafaf923ae9d5)`() const` | 
 `public inline Json `[`make_egg_data`](#classfp_1_1Triangulation_1aca161d492a4ba155d41000e382a95555)`() const` | 
 `public inline const `[`Geometry`](#structfp_1_1Geometry)`< Real, Index > & `[`global_geometry`](#classfp_1_1Triangulation_1a656105d8a87f41ef617c2c72cddfe393)`() const` | 
@@ -150,7 +155,7 @@ BIBLIOGRAPHY:
 
 #### `public inline void `[`translate_all_nodes`](#classfp_1_1Triangulation_1aaef436fe4758c409b21a135b329edc17)`(`[`vec3`](#classfp_1_1vec3)`< Real > const & translation_vector)` <a id="classfp_1_1Triangulation_1aaef436fe4758c409b21a135b329edc17"></a>
 
-#### `public inline `[`vec3`](#classfp_1_1vec3)`< Real > const  & `[`recalculate_mass_center`](#classfp_1_1Triangulation_1a3dd99e2b43973e8adad1e4fe36ac2d94)`()` <a id="classfp_1_1Triangulation_1a3dd99e2b43973e8adad1e4fe36ac2d94"></a>
+#### `public inline `[`vec3`](#classfp_1_1vec3)`< Real > `[`calculate_mass_center`](#classfp_1_1Triangulation_1ad9111e235944ca8b25fa367366b42718)`() const` <a id="classfp_1_1Triangulation_1ad9111e235944ca8b25fa367366b42718"></a>
 
 #### `public inline void `[`move_node`](#classfp_1_1Triangulation_1ad8102adbe7dab80cda3209844a939e30)`(Index node_id,`[`vec3`](#classfp_1_1vec3)`< Real > const & displacement_vector)` <a id="classfp_1_1Triangulation_1ad8102adbe7dab80cda3209844a939e30"></a>
 
@@ -178,8 +183,6 @@ BIBLIOGRAPHY:
 
 #### `public inline const `[`Node`](#structfp_1_1Node)`< Real, Index > & `[`operator[]`](#classfp_1_1Triangulation_1a05ed6267e12ac94d05c636b185c55d9c)`(Index idx) const` <a id="classfp_1_1Triangulation_1a05ed6267e12ac94d05c636b185c55d9c"></a>
 
-#### `public inline const `[`vec3`](#classfp_1_1vec3)`< Real > & `[`mass_center`](#classfp_1_1Triangulation_1af12aa04314f812f23c55878017544c15)`() const` <a id="classfp_1_1Triangulation_1af12aa04314f812f23c55878017544c15"></a>
-
 #### `public inline const `[`Nodes`](#structfp_1_1Nodes)`< Real, Index > & `[`nodes`](#classfp_1_1Triangulation_1abd33c999e6eb8813e85bafaf923ae9d5)`() const` <a id="classfp_1_1Triangulation_1abd33c999e6eb8813e85bafaf923ae9d5"></a>
 
 #### `public inline Json `[`make_egg_data`](#classfp_1_1Triangulation_1aca161d492a4ba155d41000e382a95555)`() const` <a id="classfp_1_1Triangulation_1aca161d492a4ba155d41000e382a95555"></a>
@@ -192,7 +195,11 @@ BIBLIOGRAPHY:
 
 # class `fp::vec3` <a id="classfp_1_1vec3"></a>
 
-Own implementation of a 3D vector. To keep the external dependencies low, flippy implements it's own 3D vector class with basic functionality like dot product and cross product
+Internal implementation of a 3D vector.
+
+!!! [vec3](#classfp_1_1vec3) does not throw !!! This means that if you ask [vec3](#classfp_1_1vec3) to divide a vector by 0 or more realistically if you normalize a zero length vector [vec3](#classfp_1_1vec3) will not check for the division by zero and will return a nan result! Since [vec3](#classfp_1_1vec3) is used everywhere in flippy, including in very expensive calculations, I decided to omit the security check for the sake of speed.
+
+To keep the external dependencies low, flippy implements it's own 3D vector class with basic functionality like dot product and cross product
 
 Example: 
 ```cpp
@@ -220,7 +227,7 @@ fp::vec3<double> v2{0,0,1};
 `public inline `[`vec3`](#classfp_1_1vec3)`< Real > `[`cross`](#classfp_1_1vec3_1a588350d6eedd76bd79bc81088d69a86c)`(`[`vec3`](#classfp_1_1vec3)`< Real > const & other) const` | 
 `public inline Real `[`norm`](#classfp_1_1vec3_1a8568d337f067bd43b63508174f047df2)`() const` | 
 `public inline Real `[`norm_square`](#classfp_1_1vec3_1a8f4f85470de85d92876fe2c93ea0f425)`() const` | 
-`public inline void `[`normalize`](#classfp_1_1vec3_1a14ce0658234909645adcdce9010daa0f)`()` | 
+`public inline `[`vec3`](#classfp_1_1vec3)`< Real > const  & `[`normalize`](#classfp_1_1vec3_1a8d2ed100795498949c73e937fe05c125)`()` | 
 `public bool `[`operator==`](#classfp_1_1vec3_1aa367e797c70bc3efd3808c492b42a7cf)`(`[`vec3`](#classfp_1_1vec3)`< Real > const & other) const = default` | 
 `public template<>`  <br/>`inline requires std::is_integral_v< Index > Real & `[`operator[]`](#classfp_1_1vec3_1ac5b9e3c98668baa66a239eef417c5bc4)`(Index idx)` | 
 `public template<>`  <br/>`inline requires std::is_integral_v< Index > const Real & `[`operator[]`](#classfp_1_1vec3_1a2f66833f99b282b95b2a5b530fc6cd9f)`(Index idx) const` | 
@@ -249,7 +256,7 @@ fp::vec3<double> v2{0,0,1};
 
 #### `public inline Real `[`norm_square`](#classfp_1_1vec3_1a8f4f85470de85d92876fe2c93ea0f425)`() const` <a id="classfp_1_1vec3_1a8f4f85470de85d92876fe2c93ea0f425"></a>
 
-#### `public inline void `[`normalize`](#classfp_1_1vec3_1a14ce0658234909645adcdce9010daa0f)`()` <a id="classfp_1_1vec3_1a14ce0658234909645adcdce9010daa0f"></a>
+#### `public inline `[`vec3`](#classfp_1_1vec3)`< Real > const  & `[`normalize`](#classfp_1_1vec3_1a8d2ed100795498949c73e937fe05c125)`()` <a id="classfp_1_1vec3_1a8d2ed100795498949c73e937fe05c125"></a>
 
 #### `public bool `[`operator==`](#classfp_1_1vec3_1aa367e797c70bc3efd3808c492b42a7cf)`(`[`vec3`](#classfp_1_1vec3)`< Real > const & other) const = default` <a id="classfp_1_1vec3_1aa367e797c70bc3efd3808c492b42a7cf"></a>
 
