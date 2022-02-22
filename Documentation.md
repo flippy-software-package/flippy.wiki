@@ -47,7 +47,6 @@ PLANAR_TRIANGULATION            |
 
  Members                        | Descriptions                                
 --------------------------------|---------------------------------------------
-`public  `[`MonteCarloUpdater`](#classfp_1_1MonteCarloUpdater_1a833e080821dc82cdd6f094ce8ad21fbb)`() = default` | 
 `public inline  `[`MonteCarloUpdater`](#classfp_1_1MonteCarloUpdater_1ac3e7246b13537a6c2df34e5334289c80)`(`[`fp::Triangulation`](#classfp_1_1Triangulation)`< Real, Index, triangulation_type > & triangulation_inp,EnergyFunctionParameters const & prms_inp,std::function< Real(`[`fp::Node](#structfp_1_1Node)< Real, Index > const &, [fp::Triangulation`](#classfp_1_1Triangulation)< Real, Index, triangulation_type > const &, EnergyFunctionParameters const &)`> energy_function_inp,RandomNumberEngine & rng_inp,Real min_bond_length,Real max_bond_length)` | 
 `public inline bool `[`move_needs_undoing`](#classfp_1_1MonteCarloUpdater_1a7e172728bb0764e21ba1e44aa76cce83)`()` | 
 `public inline bool `[`new_neighbour_distances_are_between_min_and_max_length`](#classfp_1_1MonteCarloUpdater_1ada3c8ad8d719671d9dedecd3ec9bbd2b)`(`[`fp::Node`](#structfp_1_1Node)`< Real, Index > const & node,`[`fp::vec3`](#classfp_1_1vec3)`< Real > const & displacement)` | 
@@ -65,8 +64,6 @@ PLANAR_TRIANGULATION            |
 `public inline Index `[`flip_back_count`](#classfp_1_1MonteCarloUpdater_1a48974dff2543b6d140ec20a590276fad)`() const` | 
 
 ## Members
-
-#### `public  `[`MonteCarloUpdater`](#classfp_1_1MonteCarloUpdater_1a833e080821dc82cdd6f094ce8ad21fbb)`() = default` <a id="classfp_1_1MonteCarloUpdater_1a833e080821dc82cdd6f094ce8ad21fbb"></a>
 
 #### `public inline  `[`MonteCarloUpdater`](#classfp_1_1MonteCarloUpdater_1ac3e7246b13537a6c2df34e5334289c80)`(`[`fp::Triangulation`](#classfp_1_1Triangulation)`< Real, Index, triangulation_type > & triangulation_inp,EnergyFunctionParameters const & prms_inp,std::function< Real(`[`fp::Node](#structfp_1_1Node)< Real, Index > const &, [fp::Triangulation`](#classfp_1_1Triangulation)< Real, Index, triangulation_type > const &, EnergyFunctionParameters const &)`> energy_function_inp,RandomNumberEngine & rng_inp,Real min_bond_length,Real max_bond_length)` <a id="classfp_1_1MonteCarloUpdater_1ac3e7246b13537a6c2df34e5334289c80"></a>
 
@@ -275,7 +272,7 @@ This is a DUMB DATA STRUCTURE, meaning that it is not responsible for the cohere
 `public Index `[`id`](#structfp_1_1Node_1a4743d523ce7d4e1ea613d685af1da9be) | 
 `public Real `[`area`](#structfp_1_1Node_1a740dc7b51916c9ac29674b7c6dae5dbc) | 
 `public Real `[`volume`](#structfp_1_1Node_1ae0618b10496535a019b5a99cdc721dca) | 
-`public Real `[`scaled_curvature_energy`](#structfp_1_1Node_1a702e9d8c715191ea093feeb42f167adc) | 
+`public Real `[`unit_bending_energy`](#structfp_1_1Node_1a65a475a50241308f3dd99313c2760f26) | unit_bending energy corresponds to the Helfrich bending energy with bending rigidity 1 
 `public `[`vec3`](#classfp_1_1vec3)`< Real > `[`pos`](#structfp_1_1Node_1a10be91bc755ce112845d1f0a0b96c976) | 
 `public `[`vec3`](#classfp_1_1vec3)`< Real > `[`curvature_vec`](#structfp_1_1Node_1a2b801251ab545ad8d931d09583920537) | 
 `public std::vector< Index > `[`nn_ids`](#structfp_1_1Node_1ae2e0c5a97ae4f47cff41a692ac6ce79a) | nn_ids contains the ids of nodes that are connected to this node
@@ -295,7 +292,13 @@ This is a DUMB DATA STRUCTURE, meaning that it is not responsible for the cohere
 
 #### `public Real `[`volume`](#structfp_1_1Node_1ae0618b10496535a019b5a99cdc721dca) <a id="structfp_1_1Node_1ae0618b10496535a019b5a99cdc721dca"></a>
 
-#### `public Real `[`scaled_curvature_energy`](#structfp_1_1Node_1a702e9d8c715191ea093feeb42f167adc) <a id="structfp_1_1Node_1a702e9d8c715191ea093feeb42f167adc"></a>
+#### `public Real `[`unit_bending_energy`](#structfp_1_1Node_1a65a475a50241308f3dd99313c2760f26) <a id="structfp_1_1Node_1a65a475a50241308f3dd99313c2760f26"></a>
+
+unit_bending energy corresponds to the Helfrich bending energy with bending rigidity 1 
+$$
+\mathrm{unit_bending_energy} = \frac{1}{2} A_{\mathrm{node}} (2 H_{node})^2
+$$
+ where $ H_{node} $\f is the mean curvature of the node given by: $ H_{node}^2 = \frac{\vec{K}_{node}}{2*A_{node}}\cdot\vec{K}_{node}}{2*A_{node}}$\f.
 
 #### `public `[`vec3`](#classfp_1_1vec3)`< Real > `[`pos`](#structfp_1_1Node_1a10be91bc755ce112845d1f0a0b96c976) <a id="structfp_1_1Node_1a10be91bc755ce112845d1f0a0b96c976"></a>
 
@@ -347,8 +350,8 @@ Verlet list contains the ids of nodes that are close to this node.
 `public inline void `[`set_area`](#structfp_1_1Nodes_1ac77577ce16f2b8ff1feceb217c6853e1)`(Index node_id,Real new_area)` | 
 `public inline Real `[`volume`](#structfp_1_1Nodes_1a0d791117fddd2490c8223a74de6f9109)`(Index node_id) const` | 
 `public inline void `[`set_volume`](#structfp_1_1Nodes_1a4431ab5e1cf3dbc768558ae5b9132bef)`(Index node_id,Real new_volume)` | 
-`public inline Real `[`scaled_curvature_energy`](#structfp_1_1Nodes_1abd0be0f77e8ae7693cac1acd2f216922)`(Index node_id) const` | 
-`public inline void `[`set_scaled_curvature_energy`](#structfp_1_1Nodes_1acd6c30359124c7975e6fd0decd2e8fdb)`(Index node_id,Real new_sce)` | 
+`public inline Real `[`unit_bending_energy`](#structfp_1_1Nodes_1ab65c2e5dd4f3b43b2445b62c400107e9)`(Index node_id) const` | 
+`public inline void `[`set_unit_bending_energy`](#structfp_1_1Nodes_1a3e0a579cae0746fc412180b0897b20ca)`(Index node_id,Real new_sce)` | 
 `public inline const auto & `[`nn_ids`](#structfp_1_1Nodes_1a9d4da2aa1a9dcb431709af37281f0f2b)`(Index node_id) const` | 
 `public inline void `[`set_nn_ids`](#structfp_1_1Nodes_1a8aa1bcb4a83a714a2abeaaae500a949a)`(Index node_id,std::vector< Index >const & new_nn_ids)` | 
 `public inline Index `[`nn_id`](#structfp_1_1Nodes_1a65c0fd75105d0110c204b2b9c2af5640)`(Index node_id,Index loc_nn_index) const` | 
@@ -405,9 +408,9 @@ Verlet list contains the ids of nodes that are close to this node.
 
 #### `public inline void `[`set_volume`](#structfp_1_1Nodes_1a4431ab5e1cf3dbc768558ae5b9132bef)`(Index node_id,Real new_volume)` <a id="structfp_1_1Nodes_1a4431ab5e1cf3dbc768558ae5b9132bef"></a>
 
-#### `public inline Real `[`scaled_curvature_energy`](#structfp_1_1Nodes_1abd0be0f77e8ae7693cac1acd2f216922)`(Index node_id) const` <a id="structfp_1_1Nodes_1abd0be0f77e8ae7693cac1acd2f216922"></a>
+#### `public inline Real `[`unit_bending_energy`](#structfp_1_1Nodes_1ab65c2e5dd4f3b43b2445b62c400107e9)`(Index node_id) const` <a id="structfp_1_1Nodes_1ab65c2e5dd4f3b43b2445b62c400107e9"></a>
 
-#### `public inline void `[`set_scaled_curvature_energy`](#structfp_1_1Nodes_1acd6c30359124c7975e6fd0decd2e8fdb)`(Index node_id,Real new_sce)` <a id="structfp_1_1Nodes_1acd6c30359124c7975e6fd0decd2e8fdb"></a>
+#### `public inline void `[`set_unit_bending_energy`](#structfp_1_1Nodes_1a3e0a579cae0746fc412180b0897b20ca)`(Index node_id,Real new_sce)` <a id="structfp_1_1Nodes_1a3e0a579cae0746fc412180b0897b20ca"></a>
 
 #### `public inline const auto & `[`nn_ids`](#structfp_1_1Nodes_1a9d4da2aa1a9dcb431709af37281f0f2b)`(Index node_id) const` <a id="structfp_1_1Nodes_1a9d4da2aa1a9dcb431709af37281f0f2b"></a>
 
@@ -492,10 +495,10 @@ A helper struct (template) that is used by the triangulation to pass data around
 --------------------------------|---------------------------------------------
 `public Real `[`area`](#structfp_1_1Geometry_1a261444235eb423476167d8185b59cd67) | 
 `public Real `[`volume`](#structfp_1_1Geometry_1a04eb3d9d41651703001ab4601a1fd353) | 
-`public Real `[`dA_K2`](#structfp_1_1Geometry_1a2530cee0d3d049fa7b52f09f43a331e9) | 
+`public Real `[`unit_bending_energy`](#structfp_1_1Geometry_1a8ae88ad31c5e8ad04e949d508d3023e8) | 
 `public inline  `[`Geometry`](#structfp_1_1Geometry_1a6bababab0cc9d995cd9d52dfc87442a0)`()` | 
 `public inline  explicit `[`Geometry`](#structfp_1_1Geometry_1a6627a3e6e7ec703d8db7c756464aed8e)`(`[`Node`](#structfp_1_1Node)`< Real, Index > const & node)` | 
-`public inline  `[`Geometry`](#structfp_1_1Geometry_1a42f74c93bc4327a18baded0ccca5328d)`(Real area_inp,Real volume_inp,Real dA_K2_inp)` | 
+`public inline  `[`Geometry`](#structfp_1_1Geometry_1a2c84ea40f4dec6a64541e9d4aaa9eda3)`(Real area_inp,Real volume_inp,Real unit_bending_energy_inp)` | 
 `public inline void `[`operator+=`](#structfp_1_1Geometry_1af64274f242f134f791bb381ce1419753)`(`[`Node`](#structfp_1_1Node)`< Real, Index > const & node)` | 
 
 ## Members
@@ -504,13 +507,13 @@ A helper struct (template) that is used by the triangulation to pass data around
 
 #### `public Real `[`volume`](#structfp_1_1Geometry_1a04eb3d9d41651703001ab4601a1fd353) <a id="structfp_1_1Geometry_1a04eb3d9d41651703001ab4601a1fd353"></a>
 
-#### `public Real `[`dA_K2`](#structfp_1_1Geometry_1a2530cee0d3d049fa7b52f09f43a331e9) <a id="structfp_1_1Geometry_1a2530cee0d3d049fa7b52f09f43a331e9"></a>
+#### `public Real `[`unit_bending_energy`](#structfp_1_1Geometry_1a8ae88ad31c5e8ad04e949d508d3023e8) <a id="structfp_1_1Geometry_1a8ae88ad31c5e8ad04e949d508d3023e8"></a>
 
 #### `public inline  `[`Geometry`](#structfp_1_1Geometry_1a6bababab0cc9d995cd9d52dfc87442a0)`()` <a id="structfp_1_1Geometry_1a6bababab0cc9d995cd9d52dfc87442a0"></a>
 
 #### `public inline  explicit `[`Geometry`](#structfp_1_1Geometry_1a6627a3e6e7ec703d8db7c756464aed8e)`(`[`Node`](#structfp_1_1Node)`< Real, Index > const & node)` <a id="structfp_1_1Geometry_1a6627a3e6e7ec703d8db7c756464aed8e"></a>
 
-#### `public inline  `[`Geometry`](#structfp_1_1Geometry_1a42f74c93bc4327a18baded0ccca5328d)`(Real area_inp,Real volume_inp,Real dA_K2_inp)` <a id="structfp_1_1Geometry_1a42f74c93bc4327a18baded0ccca5328d"></a>
+#### `public inline  `[`Geometry`](#structfp_1_1Geometry_1a2c84ea40f4dec6a64541e9d4aaa9eda3)`(Real area_inp,Real volume_inp,Real unit_bending_energy_inp)` <a id="structfp_1_1Geometry_1a2c84ea40f4dec6a64541e9d4aaa9eda3"></a>
 
 #### `public inline void `[`operator+=`](#structfp_1_1Geometry_1af64274f242f134f791bb381ce1419753)`(`[`Node`](#structfp_1_1Node)`< Real, Index > const & node)` <a id="structfp_1_1Geometry_1af64274f242f134f791bb381ce1419753"></a>
 
