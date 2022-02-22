@@ -296,9 +296,9 @@ This is a DUMB DATA STRUCTURE, meaning that it is not responsible for the cohere
 
 unit_bending energy corresponds to the Helfrich bending energy with bending rigidity 1 
 $$
-\mathrm{unit_bending_energy} = \frac{1}{2} A_{\mathrm{node}} (2 H_{node})^2
+\mathrm{unit\_bending\_energy} = \frac{1}{2} A_{\mathrm{node}} (2 H_{node})^2
 $$
- where $ H_{node} $ is the mean curvature of the node given by: $ H_{node}^2 = \frac{\vec{K}_{node}}{2*A_{node}}\cdot\vec{K}_{node}}{2*A_{node}}$.
+ where $ H_{node} $ is the mean curvature of the node given by: $ H_{node}^2 = \frac{\vec{K}_{node}}{2*A_{node}} $.
 
 #### `public `[`vec3`](#classfp_1_1vec3)`< Real > `[`pos`](#structfp_1_1Node_1a10be91bc755ce112845d1f0a0b96c976) <a id="structfp_1_1Node_1a10be91bc755ce112845d1f0a0b96c976"></a>
 
