@@ -269,9 +269,9 @@ This is a DUMB DATA STRUCTURE, meaning that it is not responsible for the cohere
 
  Members                        | Descriptions                                
 --------------------------------|---------------------------------------------
-`public Index `[`id`](#structfp_1_1Node_1a4743d523ce7d4e1ea613d685af1da9be) | 
-`public Real `[`area`](#structfp_1_1Node_1a740dc7b51916c9ac29674b7c6dae5dbc) | 
-`public Real `[`volume`](#structfp_1_1Node_1ae0618b10496535a019b5a99cdc721dca) | 
+`public Index `[`id`](#structfp_1_1Node_1a4743d523ce7d4e1ea613d685af1da9be) | a number between 0 and max number of nodes - 1
+`public Real `[`area`](#structfp_1_1Node_1a740dc7b51916c9ac29674b7c6dae5dbc) | voronoi area associated to the node
+`public Real `[`volume`](#structfp_1_1Node_1ae0618b10496535a019b5a99cdc721dca) | if the node is part of a closed surface triangulation, then the `volume` gives the volume of the tetrahedron connected to each voronoi cell sub-triangle and the center of the lab coordinate system as defined in [1]. This means that the volume of an individual node does not have a proper physical interpretation. Only the sum of all node volumes, which is given by the triangulation is interpretable as a physical volume of an object.
 `public Real `[`unit_bending_energy`](#structfp_1_1Node_1a65a475a50241308f3dd99313c2760f26) | unit_bending energy corresponds to the Helfrich bending energy with bending rigidity 1 
 `public `[`vec3`](#classfp_1_1vec3)`< Real > `[`pos`](#structfp_1_1Node_1a10be91bc755ce112845d1f0a0b96c976) | 
 `public `[`vec3`](#classfp_1_1vec3)`< Real > `[`curvature_vec`](#structfp_1_1Node_1a2b801251ab545ad8d931d09583920537) | 
@@ -288,9 +288,15 @@ This is a DUMB DATA STRUCTURE, meaning that it is not responsible for the cohere
 
 #### `public Index `[`id`](#structfp_1_1Node_1a4743d523ce7d4e1ea613d685af1da9be) <a id="structfp_1_1Node_1a4743d523ce7d4e1ea613d685af1da9be"></a>
 
+a number between 0 and max number of nodes - 1
+
 #### `public Real `[`area`](#structfp_1_1Node_1a740dc7b51916c9ac29674b7c6dae5dbc) <a id="structfp_1_1Node_1a740dc7b51916c9ac29674b7c6dae5dbc"></a>
 
+voronoi area associated to the node
+
 #### `public Real `[`volume`](#structfp_1_1Node_1ae0618b10496535a019b5a99cdc721dca) <a id="structfp_1_1Node_1ae0618b10496535a019b5a99cdc721dca"></a>
+
+if the node is part of a closed surface triangulation, then the `volume` gives the volume of the tetrahedron connected to each voronoi cell sub-triangle and the center of the lab coordinate system as defined in [1]. This means that the volume of an individual node does not have a proper physical interpretation. Only the sum of all node volumes, which is given by the triangulation is interpretable as a physical volume of an object.
 
 #### `public Real `[`unit_bending_energy`](#structfp_1_1Node_1a65a475a50241308f3dd99313c2760f26) <a id="structfp_1_1Node_1a65a475a50241308f3dd99313c2760f26"></a>
 
@@ -298,7 +304,11 @@ unit_bending energy corresponds to the Helfrich bending energy with bending rigi
 $$
 \mathrm{unit\_bending\_energy} = \frac{1}{2} A_{\mathrm{node}} (2 H_{node})^2
 $$
- where $ H_{node} $ is the mean curvature of the node given by: $ H_{node}^2 = \frac{\vec{K}_{node}}{2A_{node}} \cdot \frac{\vec{K}_{node}}{2A_{node}} $.
+ where $ H_{node} $ is the mean curvature of the node given by: 
+$$
+H_{node}^2 = \frac{\vec{K}_{node}}{2A_{node}} \cdot \frac{\vec{K}_{node}}{2A_{node}}
+$$
+, with $ \vec{K} $ denoting the `curvature_vector` member of the node
 
 #### `public `[`vec3`](#classfp_1_1vec3)`< Real > `[`pos`](#structfp_1_1Node_1a10be91bc755ce112845d1f0a0b96c976) <a id="structfp_1_1Node_1a10be91bc755ce112845d1f0a0b96c976"></a>
 
