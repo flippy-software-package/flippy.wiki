@@ -56,12 +56,12 @@ PLANAR_TRIANGULATION            |
 `public inline void `[`flip_MC_updater`](#classfp_1_1MonteCarloUpdater_1a8de725c1ae28fd44d096ffb82467b598)`(`[`fp::Node`](#structfp_1_1Node)`< Real, Index > const & node)` | 
 `public inline void `[`reset_kBT`](#classfp_1_1MonteCarloUpdater_1a919b68a956bf4875eecab53dbc950a57)`(Real kBT)` | 
 `public inline Real `[`kBT`](#classfp_1_1MonteCarloUpdater_1a4e3b7ba1838866d8e4968a404deb5c94)`()` | 
-`public inline Index `[`move_attempt_count`](#classfp_1_1MonteCarloUpdater_1a8dbef0284ac84580ba0454bc165e0978)`() const` | 
-`public inline Index `[`bond_length_move_rejection_count`](#classfp_1_1MonteCarloUpdater_1a2893bcf50a2186148d9af1e66a437d88)`() const` | 
-`public inline Index `[`move_back_count`](#classfp_1_1MonteCarloUpdater_1a2bd9b74663a9b0ed4f52e9bb7e201b51)`() const` | 
-`public inline Index `[`flip_attempt_count`](#classfp_1_1MonteCarloUpdater_1a7fc61bf4f405ab150596c01d2a34c328)`() const` | 
-`public inline Index `[`bond_length_flip_rejection_count`](#classfp_1_1MonteCarloUpdater_1a979c92fb967dce4c76111056a82eb6ce)`() const` | 
-`public inline Index `[`flip_back_count`](#classfp_1_1MonteCarloUpdater_1a48974dff2543b6d140ec20a590276fad)`() const` | 
+`public inline unsigned long `[`move_attempt_count`](#classfp_1_1MonteCarloUpdater_1a419e39432ab410ba04dd1ea6fcad38e3)`() const` | 
+`public inline unsigned long `[`bond_length_move_rejection_count`](#classfp_1_1MonteCarloUpdater_1aedba837fd1d1336a03900b0cbf771cd8)`() const` | 
+`public inline unsigned long `[`move_back_count`](#classfp_1_1MonteCarloUpdater_1a0afcfe92c1f0f52affb1572521d88df4)`() const` | 
+`public inline unsigned long `[`flip_attempt_count`](#classfp_1_1MonteCarloUpdater_1a1b16f05da5a695e7171c415327b6bf49)`() const` | 
+`public inline unsigned long `[`bond_length_flip_rejection_count`](#classfp_1_1MonteCarloUpdater_1a43985749fca7d36119d07c163de7f792)`() const` | 
+`public inline unsigned long `[`flip_back_count`](#classfp_1_1MonteCarloUpdater_1ad98d8bef250c2b7c533b6694e8e00d2d)`() const` | 
 
 ## Members
 
@@ -83,17 +83,17 @@ PLANAR_TRIANGULATION            |
 
 #### `public inline Real `[`kBT`](#classfp_1_1MonteCarloUpdater_1a4e3b7ba1838866d8e4968a404deb5c94)`()` <a id="classfp_1_1MonteCarloUpdater_1a4e3b7ba1838866d8e4968a404deb5c94"></a>
 
-#### `public inline Index `[`move_attempt_count`](#classfp_1_1MonteCarloUpdater_1a8dbef0284ac84580ba0454bc165e0978)`() const` <a id="classfp_1_1MonteCarloUpdater_1a8dbef0284ac84580ba0454bc165e0978"></a>
+#### `public inline unsigned long `[`move_attempt_count`](#classfp_1_1MonteCarloUpdater_1a419e39432ab410ba04dd1ea6fcad38e3)`() const` <a id="classfp_1_1MonteCarloUpdater_1a419e39432ab410ba04dd1ea6fcad38e3"></a>
 
-#### `public inline Index `[`bond_length_move_rejection_count`](#classfp_1_1MonteCarloUpdater_1a2893bcf50a2186148d9af1e66a437d88)`() const` <a id="classfp_1_1MonteCarloUpdater_1a2893bcf50a2186148d9af1e66a437d88"></a>
+#### `public inline unsigned long `[`bond_length_move_rejection_count`](#classfp_1_1MonteCarloUpdater_1aedba837fd1d1336a03900b0cbf771cd8)`() const` <a id="classfp_1_1MonteCarloUpdater_1aedba837fd1d1336a03900b0cbf771cd8"></a>
 
-#### `public inline Index `[`move_back_count`](#classfp_1_1MonteCarloUpdater_1a2bd9b74663a9b0ed4f52e9bb7e201b51)`() const` <a id="classfp_1_1MonteCarloUpdater_1a2bd9b74663a9b0ed4f52e9bb7e201b51"></a>
+#### `public inline unsigned long `[`move_back_count`](#classfp_1_1MonteCarloUpdater_1a0afcfe92c1f0f52affb1572521d88df4)`() const` <a id="classfp_1_1MonteCarloUpdater_1a0afcfe92c1f0f52affb1572521d88df4"></a>
 
-#### `public inline Index `[`flip_attempt_count`](#classfp_1_1MonteCarloUpdater_1a7fc61bf4f405ab150596c01d2a34c328)`() const` <a id="classfp_1_1MonteCarloUpdater_1a7fc61bf4f405ab150596c01d2a34c328"></a>
+#### `public inline unsigned long `[`flip_attempt_count`](#classfp_1_1MonteCarloUpdater_1a1b16f05da5a695e7171c415327b6bf49)`() const` <a id="classfp_1_1MonteCarloUpdater_1a1b16f05da5a695e7171c415327b6bf49"></a>
 
-#### `public inline Index `[`bond_length_flip_rejection_count`](#classfp_1_1MonteCarloUpdater_1a979c92fb967dce4c76111056a82eb6ce)`() const` <a id="classfp_1_1MonteCarloUpdater_1a979c92fb967dce4c76111056a82eb6ce"></a>
+#### `public inline unsigned long `[`bond_length_flip_rejection_count`](#classfp_1_1MonteCarloUpdater_1a43985749fca7d36119d07c163de7f792)`() const` <a id="classfp_1_1MonteCarloUpdater_1a43985749fca7d36119d07c163de7f792"></a>
 
-#### `public inline Index `[`flip_back_count`](#classfp_1_1MonteCarloUpdater_1a48974dff2543b6d140ec20a590276fad)`() const` <a id="classfp_1_1MonteCarloUpdater_1a48974dff2543b6d140ec20a590276fad"></a>
+#### `public inline unsigned long `[`flip_back_count`](#classfp_1_1MonteCarloUpdater_1ad98d8bef250c2b7c533b6694e8e00d2d)`() const` <a id="classfp_1_1MonteCarloUpdater_1ad98d8bef250c2b7c533b6694e8e00d2d"></a>
 
 # class `fp::Triangulation` <a id="classfp_1_1Triangulation"></a>
 
@@ -273,11 +273,11 @@ This is a DUMB DATA STRUCTURE, meaning that it is not responsible for the cohere
 `public Real `[`area`](#structfp_1_1Node_1a740dc7b51916c9ac29674b7c6dae5dbc) | voronoi area associated to the node
 `public Real `[`volume`](#structfp_1_1Node_1ae0618b10496535a019b5a99cdc721dca) | if the node is part of a closed surface triangulation, then the `volume` gives the volume of the tetrahedron connected to each voronoi cell sub-triangle and the center of the lab coordinate system as defined in [1]. This means that the volume of an individual node does not have a proper physical interpretation. Only the sum of all node volumes, which is given by the triangulation is interpretable as a physical volume of an object.
 `public Real `[`unit_bending_energy`](#structfp_1_1Node_1a65a475a50241308f3dd99313c2760f26) | unit_bending energy corresponds to the Helfrich bending energy with bending rigidity 1 
-`public `[`vec3`](#classfp_1_1vec3)`< Real > `[`pos`](#structfp_1_1Node_1a10be91bc755ce112845d1f0a0b96c976) | 
-`public `[`vec3`](#classfp_1_1vec3)`< Real > `[`curvature_vec`](#structfp_1_1Node_1a2b801251ab545ad8d931d09583920537) | 
+`public `[`vec3`](#classfp_1_1vec3)`< Real > `[`pos`](#structfp_1_1Node_1a10be91bc755ce112845d1f0a0b96c976) | position of the node in the lab frame
+`public `[`vec3`](#classfp_1_1vec3)`< Real > `[`curvature_vec`](#structfp_1_1Node_1a2b801251ab545ad8d931d09583920537) | curvature vector of the node as defined in [1]
 `public std::vector< Index > `[`nn_ids`](#structfp_1_1Node_1ae2e0c5a97ae4f47cff41a692ac6ce79a) | nn_ids contains the ids of nodes that are connected to this node
-`public std::vector< `[`vec3`](#classfp_1_1vec3)`< Real > > `[`nn_distances`](#structfp_1_1Node_1a7d7b5f362addd1bb5249f573b16d0a90) | Verlet list contains the ids of nodes that are close to this node.
-`public std::vector< Index > `[`verlet_list`](#structfp_1_1Node_1aff4450fcb2eb2524fcb0c9025b69bc6a) | 
+`public std::vector< `[`vec3`](#classfp_1_1vec3)`< Real > > `[`nn_distances`](#structfp_1_1Node_1a7d7b5f362addd1bb5249f573b16d0a90) | distance vectors pointing from the node to it's next neighbours.
+`public std::vector< Index > `[`verlet_list`](#structfp_1_1Node_1aff4450fcb2eb2524fcb0c9025b69bc6a) | Verlet list contains the ids of nodes that are close to this node.
 `public inline void `[`pop_nn`](#structfp_1_1Node_1acf3d0a7d0c7425beb820fb453c240ed3)`(Index to_pop_nn_id)` | 
 `public inline auto `[`find_nns_loc_pointer`](#structfp_1_1Node_1a469f3b90006faf7ee4304eee9629ceac)`(Index to_pop_nn_id)` | 
 `public inline void `[`emplace_nn_id`](#structfp_1_1Node_1aefc063b2ef6645bfea2e258260a5236a)`(Index to_emplace_nn_id,`[`vec3`](#classfp_1_1vec3)`< Real > const & to_emplace_nn_pos,Index loc_idx)` | 
@@ -312,7 +312,11 @@ $$
 
 #### `public `[`vec3`](#classfp_1_1vec3)`< Real > `[`pos`](#structfp_1_1Node_1a10be91bc755ce112845d1f0a0b96c976) <a id="structfp_1_1Node_1a10be91bc755ce112845d1f0a0b96c976"></a>
 
+position of the node in the lab frame
+
 #### `public `[`vec3`](#classfp_1_1vec3)`< Real > `[`curvature_vec`](#structfp_1_1Node_1a2b801251ab545ad8d931d09583920537) <a id="structfp_1_1Node_1a2b801251ab545ad8d931d09583920537"></a>
+
+curvature vector of the node as defined in [1]
 
 #### `public std::vector< Index > `[`nn_ids`](#structfp_1_1Node_1ae2e0c5a97ae4f47cff41a692ac6ce79a) <a id="structfp_1_1Node_1ae2e0c5a97ae4f47cff41a692ac6ce79a"></a>
 
@@ -320,9 +324,11 @@ nn_ids contains the ids of nodes that are connected to this node
 
 #### `public std::vector< `[`vec3`](#classfp_1_1vec3)`< Real > > `[`nn_distances`](#structfp_1_1Node_1a7d7b5f362addd1bb5249f573b16d0a90) <a id="structfp_1_1Node_1a7d7b5f362addd1bb5249f573b16d0a90"></a>
 
-Verlet list contains the ids of nodes that are close to this node.
+distance vectors pointing from the node to it's next neighbours.
 
 #### `public std::vector< Index > `[`verlet_list`](#structfp_1_1Node_1aff4450fcb2eb2524fcb0c9025b69bc6a) <a id="structfp_1_1Node_1aff4450fcb2eb2524fcb0c9025b69bc6a"></a>
+
+Verlet list contains the ids of nodes that are close to this node.
 
 #### `public inline void `[`pop_nn`](#structfp_1_1Node_1acf3d0a7d0c7425beb820fb453c240ed3)`(Index to_pop_nn_id)` <a id="structfp_1_1Node_1acf3d0a7d0c7425beb820fb453c240ed3"></a>
 
